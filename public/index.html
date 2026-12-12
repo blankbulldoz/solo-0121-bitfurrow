@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>词畦 · 倒排索引工位</title
+  ><link rel="stylesheet" href="base.css" /><link
+    rel="stylesheet"
+    href="layout.css"
+  /><link rel="icon" href="data:," />
+  <header>
+    <div class="wrap bar">
+      <svg viewBox="0 0 40 40" width="37" aria-hidden="true">
+        <path
+          fill="#a6e3ba"
+          d="M0 4h10v32H0zM15 4h10v13H15zm0 18h10v14H15zM30 4h10v22H30z"
+        />
+      </svg>
+      <h1>词畦</h1>
+      <span>倒排索引工位</span>
+      <div id="identity">正在连接</div>
+      <button id="refresh">刷新现场</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="bar top">
+      <h2>词表</h2>
+      <span id="capacity"></span>
+      <div class="spacer"></div>
+      <button id="sample">装入示例词</button
+      ><button class="primary" id="open">＋ 装入新词</button>
+    </div>
+    <section class="layout">
+      <div>
+        <div id="words"></div>
+        <p id="drain"></p>
+        <section class="box">
+          <h2>组合检索</h2>
+          <p class="hint">按勾选顺序组合。差集从第一个词中扣除其余词。</p>
+          <div id="expr"></div>
+          <form id="search">
+            <div class="bar fields">
+              <label
+                >运算<select id="op">
+                  <option value="and">交集</option>
+                  <option value="or">并集</option>
+                  <option value="minus">差集</option>
+                </select></label
+              ><label
+                >起始编号<input
+                  id="start"
+                  type="number"
+                  min="0"
+                  value="0"
+                  required /></label
+              ><label
+                >截止编号（不含）<input
+                  id="end"
+                  type="number"
+                  max="67108864"
+                  value="67108864"
+                  required /></label
+              ><button class="primary">查命中</button>
+            </div>
+          </form>
+          <div id="result" aria-live="polite">
+            选词后可查看命中总数和前 12 个编号。
+          </div>
+          <details>
+            <summary>连续查询与运行记录</summary>
+            <p class="hint">
+              按启动时的选词和范围连续查询 60 次，间隔 150
+              毫秒。可同时调整右侧档位。
+            </p>
+            <div class="bar">
+              <button type="button" id="pulse">连续查询</button
+              ><button id="stop" disabled>结束查询</button
+              ><button id="events">查看在途和最近 12 次</button>
+            </div>
+            <p id="pulseResult" aria-live="polite"></p>
+            <div id="history"></div>
+          </details>
+          <details>
+            <summary>按名次取号或逐个核对</summary>
+            <form class="bar fields" id="rank">
+              <label
+                >在上方运算结果中取第几名<input
+                  id="rankNo"
+                  type="number"
+                  min="1"
+                  value="1"
+                  required /></label
+              ><button>取编号</button>
+            </form>
+            <form class="bar fields" id="points">
+              <label
+                >逐词点查，输入编号并用空格隔开<input
+                  id="ids"
+                  value="0 1 32768"
+                  required /></label
+              ><button>核对归属</button>
+            </form>
+            <p id="pointResult" role="status"></p>
+          </details>
+        </section>
+      </div>
+      <aside>
+        <section class="box">
+          <h2>在线调驻</h2>
+          <p id="mem"></p>
+          <div id="policy"></div>
+          <p class="hint">改档影响新词。要调整已装入的词，请在下方逐词应用。</p>
+          <div class="bar">
+            <button id="flip"></button><button id="back">恢复上一档</button>
+          </div>
+          <hr />
+          <label>操作对象<select id="target"></select></label>
+          <div id="detail"></div>
+          <div class="tools">
+            <button id="apply" class="primary">应用当前档</button
+            ><button id="inspect">采样驻留</button
+            ><button id="verify">复核摘要</button
+            ><button id="raw">下载原图</button><button id="replace">换版</button
+            ><button id="remove" class="danger">撤词</button>
+          </div>
+        </section>
+      </aside>
+    </section>
+    <footer id="notice" role="status">
+      已连接的读请求在撤词后仍可读完原版。
+    </footer>
+  </main>
+  <dialog id="editor">
+    <form id="sow">
+      <h2 id="caption"></h2>
+      <label
+        >词名<input
+          id="name"
+          required
+          maxlength="24"
+          pattern="[a-z][a-z0-9_\-]{0,23}"
+          placeholder="例如 mist" /></label
+      ><label
+        >编号区间，每行一段，空格分隔，不含右端<textarea
+          id="ranges"
+          rows="7"
+          placeholder="10 30&#10;42 58"
+        ></textarea>
+      </label>
+      <p id="validation"></p>
+      <div class="bar">
+        <button type="button" id="cancel">取消</button
+        ><button class="primary">确认装入</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</html>

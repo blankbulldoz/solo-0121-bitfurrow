@@ -1,0 +1,5184 @@
+{
+  "task_source_schema_version": 1,
+  "cc_feedback_profile": "cc-feedback-2611",
+  "project_domain": "系统与存储",
+  "project_subdirection": "运行态黑盒剖析与原地热修",
+  "supported_task_types": [
+    "功能开发",
+    "功能优化",
+    "代码重构",
+    "依赖升级与迁移",
+    "质量保障",
+    "项目维护",
+    "技术讨论",
+    "问题排查与诊断",
+    "部署运维",
+    "泛Agent需求"
+  ],
+  "type_coverage": {
+    "Bugfix": {
+      "status": "no_verified_defect",
+      "reason": "实际查询、调驻和在途换版未发现违反公开约定的缺陷。"
+    },
+    "功能开发": {
+      "status": "supported",
+      "reason": "有不可变图、选词读引用及跨版交付入口可供新操作组合",
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/edition.py",
+        "furrow/posting.py",
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py",
+        "furrow/raw.py"
+      ]
+    },
+    "功能优化": {
+      "status": "supported",
+      "reason": "已有装词改版、整图传输与空页调驻的可扩展操作语义",
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/posting.py",
+        "furrow/packing.py",
+        "furrow/intervals.py",
+        "furrow/raw.py",
+        "furrow/readers.py",
+        "furrow/catalog.py",
+        "furrow/tuning.py",
+        "furrow/pages.py"
+      ]
+    },
+    "代码重构": {
+      "status": "supported",
+      "reason": "读请求退出与物理映射生命周期跨多种正常及异常返回",
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/edition.py",
+        "furrow/posting.py",
+        "furrow/readers.py",
+        "furrow/raw.py"
+      ]
+    },
+    "依赖升级与迁移": {
+      "status": "supported",
+      "reason": "现用匿名映射可与分块位图实现对照，原图和集合运算是兼容基准",
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/posting.py",
+        "furrow/packing.py",
+        "furrow/intervals.py",
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py",
+        "furrow/raw.py",
+        "furrow/catalog.py",
+        "furrow/tuning.py",
+        "furrow/pages.py"
+      ]
+    },
+    "质量保障": {
+      "status": "supported",
+      "reason": "完整原图能独立核对运算、冲突及跨版退出情况",
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py",
+        "furrow/raw.py",
+        "furrow/catalog.py",
+        "furrow/journal.py",
+        "furrow/httpd.py",
+        "furrow/routes.py"
+      ]
+    },
+    "项目维护": {
+      "status": "supported",
+      "reason": "接口承诺与实机用页的差异需要可复核的兼容说明",
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/physical.py",
+        "furrow/pages.py",
+        "furrow/tuning.py",
+        "furrow/policy.py",
+        "furrow/posting.py",
+        "furrow/routes.py"
+      ]
+    },
+    "技术讨论": {
+      "status": "supported",
+      "reason": "峰值占位和进程实际驻留约束同时决定能否继续换版",
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/edition.py",
+        "furrow/posting.py",
+        "furrow/raw.py",
+        "furrow/readers.py",
+        "furrow/physical.py",
+        "furrow/routes.py"
+      ]
+    },
+    "问题排查与诊断": {
+      "status": "supported",
+      "reason": "同量异形样本、读后零页和实际换版交叠可比较",
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/physical.py",
+        "furrow/pages.py",
+        "furrow/tuning.py",
+        "furrow/packing.py",
+        "furrow/routes.py"
+      ]
+    },
+    "部署运维": {
+      "status": "supported",
+      "reason": "有容器入口、逐词生效和恢复路径可在有流量时演练",
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/policy.py",
+        "furrow/posting.py",
+        "furrow/catalog.py",
+        "furrow/pages.py",
+        "furrow/packing.py"
+      ]
+    },
+    "泛Agent需求": {
+      "status": "supported",
+      "reason": "具备原图、进程读数及带版本的观测样本可制作现场移交材料",
+      "source_anchors": [
+        "furrow/raw.py",
+        "furrow/readers.py",
+        "furrow/catalog.py",
+        "furrow/physical.py",
+        "furrow/routes.py",
+        "furrow/journal.py",
+        "furrow/httpd.py"
+      ]
+    }
+  },
+  "prompt_contract": {
+    "schema_version": 1,
+    "mode": "integrated",
+    "baseline_tier": "deep-task-ready",
+    "generation_scope": {
+      "mode": "all_supported"
+    },
+    "maximum_project_prompts": 10,
+    "minimum_active_prompts": {},
+    "minimum_anchors": {
+      "功能开发": 15,
+      "功能优化": 15,
+      "代码重构": 15,
+      "依赖升级与迁移": 15,
+      "质量保障": 15,
+      "项目维护": 15,
+      "技术讨论": 15,
+      "问题排查与诊断": 15,
+      "部署运维": 15,
+      "泛Agent需求": 15
+    },
+    "capacity_floor": {
+      "modules": 8,
+      "workflows": 10,
+      "mechanisms": 8,
+      "entities": 8,
+      "state_machines": 5,
+      "extension_seams": 12,
+      "tension_points": 10
+    }
+  },
+  "entities": [
+    {
+      "id": "word",
+      "label": "词名",
+      "relations": [
+        "word.references.edition"
+      ],
+      "invariants": [
+        "一名至多指向一幅现图"
+      ]
+    },
+    {
+      "id": "edition",
+      "label": "词版",
+      "relations": [
+        "edition.references.word"
+      ],
+      "invariants": [
+        "序号不复用"
+      ]
+    },
+    {
+      "id": "loan",
+      "label": "读引用",
+      "relations": [
+        "loan.references.edition"
+      ],
+      "invariants": [
+        "最后一个读请求退出后回收"
+      ]
+    },
+    {
+      "id": "setting",
+      "label": "档位",
+      "relations": [
+        "setting.references.edition"
+      ],
+      "invariants": [
+        "代号严格递增"
+      ]
+    },
+    {
+      "id": "request",
+      "label": "操作",
+      "relations": [
+        "request.references.loan"
+      ],
+      "invariants": [
+        "完成后退出活动表"
+      ]
+    },
+    {
+      "id": "image",
+      "label": "位图",
+      "relations": [
+        "image.references.edition"
+      ],
+      "invariants": [
+        "每词固定大小"
+      ]
+    },
+    {
+      "id": "interval",
+      "label": "编号段",
+      "relations": [
+        "interval.references.image"
+      ],
+      "invariants": [
+        "右端不含"
+      ]
+    },
+    {
+      "id": "page",
+      "label": "页",
+      "relations": [
+        "page.references.image"
+      ],
+      "invariants": [
+        "非空页不能退还"
+      ]
+    },
+    {
+      "id": "snapshot",
+      "label": "选词视图",
+      "relations": [
+        "snapshot.references.loan"
+      ],
+      "invariants": [
+        "同次取版"
+      ]
+    },
+    {
+      "id": "receipt",
+      "label": "下载摘要",
+      "relations": [
+        "receipt.references.edition"
+      ],
+      "invariants": [
+        "绑定整图"
+      ]
+    }
+  ],
+  "state_machines": [
+    {
+      "subject": "word",
+      "states": [
+        "absent",
+        "live",
+        "removed"
+      ],
+      "transitions": [
+        "absent->live",
+        "live->live",
+        "live->removed",
+        "removed->live"
+      ],
+      "invariants": [
+        "一名至多指向一幅现图"
+      ]
+    },
+    {
+      "subject": "edition",
+      "states": [
+        "building",
+        "current",
+        "retiring",
+        "closed"
+      ],
+      "transitions": [
+        "building->current",
+        "current->retiring",
+        "current->closed",
+        "retiring->closed"
+      ],
+      "invariants": [
+        "序号不复用"
+      ]
+    },
+    {
+      "subject": "loan",
+      "states": [
+        "held",
+        "released"
+      ],
+      "transitions": [
+        "held->released"
+      ],
+      "invariants": [
+        "最后一个读请求退出后回收"
+      ]
+    },
+    {
+      "subject": "setting",
+      "states": [
+        "current",
+        "historical",
+        "expired"
+      ],
+      "transitions": [
+        "current->historical",
+        "historical->expired"
+      ],
+      "invariants": [
+        "代号严格递增"
+      ]
+    },
+    {
+      "subject": "request",
+      "states": [
+        "active",
+        "done",
+        "rejected",
+        "disconnected"
+      ],
+      "transitions": [
+        "active->done",
+        "active->rejected",
+        "active->disconnected"
+      ],
+      "invariants": [
+        "完成后退出活动表"
+      ]
+    },
+    {
+      "subject": "image",
+      "states": [
+        "warm",
+        "lean"
+      ],
+      "transitions": [
+        "warm->lean",
+        "lean->warm"
+      ],
+      "invariants": [
+        "每词固定大小"
+      ]
+    }
+  ],
+  "capability_families": [
+    {
+      "family": "区间装词",
+      "occupied_by": [
+        "publish"
+      ],
+      "available": true
+    },
+    {
+      "family": "同名换版",
+      "occupied_by": [
+        "replace"
+      ],
+      "available": true
+    },
+    {
+      "family": "撤词",
+      "occupied_by": [
+        "remove"
+      ],
+      "available": true
+    },
+    {
+      "family": "组合检索",
+      "occupied_by": [
+        "search"
+      ],
+      "available": true
+    },
+    {
+      "family": "命中取号",
+      "occupied_by": [
+        "rank"
+      ],
+      "available": true
+    },
+    {
+      "family": "逐号点查",
+      "occupied_by": [
+        "locate"
+      ],
+      "available": true
+    },
+    {
+      "family": "整图下载",
+      "occupied_by": [
+        "raw"
+      ],
+      "available": true
+    },
+    {
+      "family": "在线复核",
+      "occupied_by": [
+        "verify"
+      ],
+      "available": true
+    },
+    {
+      "family": "页窗采样",
+      "occupied_by": [
+        "footprint"
+      ],
+      "available": true
+    },
+    {
+      "family": "切换新词档位",
+      "occupied_by": [
+        "configure"
+      ],
+      "available": true
+    },
+    {
+      "family": "恢复旧档",
+      "occupied_by": [
+        "restore"
+      ],
+      "available": true
+    },
+    {
+      "family": "存量调驻",
+      "occupied_by": [
+        "tune"
+      ],
+      "available": true
+    },
+    {
+      "family": "目录清点",
+      "occupied_by": [
+        "state"
+      ],
+      "available": true
+    },
+    {
+      "family": "进程用量取证",
+      "occupied_by": [
+        "memory"
+      ],
+      "available": true
+    },
+    {
+      "family": "在途与完成追踪",
+      "occupied_by": [
+        "journal"
+      ],
+      "available": true
+    }
+  ],
+  "extension_seams": [
+    {
+      "id": "at-publish",
+      "anchor": "furrow/edition.py publish",
+      "entry": "POST /furrow/publish",
+      "distinct_outcome": "乱序相交只算一次",
+      "mechanism": "batch_transaction"
+    },
+    {
+      "id": "at-replace",
+      "anchor": "furrow/catalog.py match",
+      "entry": "POST /furrow/publish",
+      "distinct_outcome": "新查见新版，旧读仍可完成",
+      "mechanism": "versioning_audit"
+    },
+    {
+      "id": "at-remove",
+      "anchor": "furrow/edition.py remove",
+      "entry": "POST /furrow/remove",
+      "distinct_outcome": "名字消失，已借图仍可交付",
+      "mechanism": "delete_removal"
+    },
+    {
+      "id": "at-search",
+      "anchor": "furrow/search.py query",
+      "entry": "POST /furrow/search",
+      "distinct_outcome": "返回命中及升序首段",
+      "mechanism": "snapshot_consistency"
+    },
+    {
+      "id": "at-rank",
+      "anchor": "furrow/search.py nth",
+      "entry": "POST /furrow/rank",
+      "distinct_outcome": "按名次给编号或空",
+      "mechanism": "ranking_reorder"
+    },
+    {
+      "id": "at-locate",
+      "anchor": "furrow/probes.py locate",
+      "entry": "POST /furrow/locate",
+      "distinct_outcome": "命中词逐项保序",
+      "mechanism": "lineage"
+    },
+    {
+      "id": "at-raw",
+      "anchor": "furrow/raw.py stream",
+      "entry": "GET /furrow/raw/{name}",
+      "distinct_outcome": "输出旧版完整字节",
+      "mechanism": "resource_lifecycle"
+    },
+    {
+      "id": "at-verify",
+      "anchor": "furrow/inspection.py verify",
+      "entry": "POST /furrow/verify",
+      "distinct_outcome": "返回版号和一致性",
+      "mechanism": "concurrency"
+    },
+    {
+      "id": "at-footprint",
+      "anchor": "furrow/inspection.py footprint",
+      "entry": "POST /furrow/footprint",
+      "distinct_outcome": "非空页及驻留空页分列",
+      "mechanism": "capacity"
+    },
+    {
+      "id": "at-configure",
+      "anchor": "furrow/tuning.py configure",
+      "entry": "POST /furrow/configure",
+      "distinct_outcome": "后装词采用新档",
+      "mechanism": "policy_rules"
+    },
+    {
+      "id": "at-restore",
+      "anchor": "furrow/policy.py change",
+      "entry": "POST /furrow/restore",
+      "distinct_outcome": "设置恢复但代号递增",
+      "mechanism": "recovery_rollback"
+    },
+    {
+      "id": "at-tune",
+      "anchor": "furrow/tuning.py tune",
+      "entry": "POST /furrow/tune",
+      "distinct_outcome": "值不变并返回处理页数",
+      "mechanism": "state_machine"
+    },
+    {
+      "id": "at-state",
+      "anchor": "furrow/catalog.py snapshot",
+      "entry": "POST /furrow/state",
+      "distinct_outcome": "显示图位与版本归属",
+      "mechanism": "capacity"
+    },
+    {
+      "id": "at-memory",
+      "anchor": "furrow/physical.py memory",
+      "entry": "POST /furrow/memory",
+      "distinct_outcome": "返回页宽和累计故障",
+      "mechanism": "resource_lifecycle"
+    },
+    {
+      "id": "at-journal",
+      "anchor": "furrow/journal.py begin",
+      "entry": "POST /furrow/journal",
+      "distinct_outcome": "可见成功与冲突的耗时",
+      "mechanism": "time_semantics"
+    }
+  ],
+  "tension_points": [
+    {
+      "workflow_id": "publish",
+      "description": "边缘同字节多段与整页标识",
+      "observable_failure": "页内旧位被覆盖"
+    },
+    {
+      "workflow_id": "replace",
+      "description": "构造峰值与读引用退出不同步",
+      "observable_failure": "新旧读串版或超占"
+    },
+    {
+      "workflow_id": "remove",
+      "description": "停止接新读与旧读退出时点分开",
+      "observable_failure": "在途读提前失效"
+    },
+    {
+      "workflow_id": "search",
+      "description": "非整字节窗口及差集次序",
+      "observable_failure": "越界编号混入"
+    },
+    {
+      "workflow_id": "rank",
+      "description": "片边界稀疏度与局部名次不同",
+      "observable_failure": "首末位置偏一"
+    },
+    {
+      "workflow_id": "locate",
+      "description": "重复编号与多词同位",
+      "observable_failure": "回传项错配"
+    },
+    {
+      "workflow_id": "raw",
+      "description": "下游接收速度决定持有时长",
+      "observable_failure": "声明摘要与字节不符"
+    },
+    {
+      "workflow_id": "verify",
+      "description": "全图读取会触及零页",
+      "observable_failure": "采样窗口被读动作干扰"
+    },
+    {
+      "workflow_id": "footprint",
+      "description": "读过的零页与私有写页不同",
+      "observable_failure": "误将零页计为私有消耗"
+    },
+    {
+      "workflow_id": "configure",
+      "description": "新配置与旧图并存",
+      "observable_failure": "误报存量已调驻"
+    },
+    {
+      "workflow_id": "restore",
+      "description": "恢复相同档位不能复用旧代",
+      "observable_failure": "过期操作误生效"
+    },
+    {
+      "workflow_id": "tune",
+      "description": "空页退还时查询可能再读",
+      "observable_failure": "有效编号损失或配置错记"
+    },
+    {
+      "workflow_id": "state",
+      "description": "构造占用和可查数量有差别",
+      "observable_failure": "误判替换余量"
+    },
+    {
+      "workflow_id": "memory",
+      "description": "采样时进程其他分配并存",
+      "observable_failure": "将所有常驻都算为词图"
+    },
+    {
+      "workflow_id": "journal",
+      "description": "完成乱序且历史有界",
+      "observable_failure": "错把开始顺序当生效顺序"
+    }
+  ],
+  "prompt_anchors": [
+    {
+      "id": "publish-2",
+      "task_type": "功能开发",
+      "capability_family": "区间装词",
+      "subject": "范围来源",
+      "state": "边缘同字节多段与整页标识",
+      "invariant": "乱序相交只算一次",
+      "observable": "乱序相交只算一次；越界整词拒绝",
+      "primary_mechanism": "batch_transaction",
+      "workflow_ids": [
+        "publish"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/posting.py",
+        "furrow/packing.py",
+        "furrow/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/posting.py",
+          "furrow/packing.py",
+          "furrow/intervals.py"
+        ],
+        "functions": [
+          "publish",
+          "fill",
+          "normalize"
+        ]
+      },
+      "extension_seam_id": "at-publish"
+    },
+    {
+      "id": "replace-2",
+      "task_type": "功能开发",
+      "capability_family": "同名换版",
+      "subject": "聚合换代",
+      "state": "构造峰值与读引用退出不同步",
+      "invariant": "新查见新版，旧读仍可完成",
+      "observable": "新查见新版，旧读仍可完成；旧版号或满位拒绝",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "replace"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/edition.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/edition.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "match",
+          "publish",
+          "retire"
+        ]
+      },
+      "extension_seam_id": "at-replace"
+    },
+    {
+      "id": "remove-2",
+      "task_type": "功能开发",
+      "capability_family": "撤词",
+      "subject": "撤后留用",
+      "state": "停止接新读与旧读退出时点分开",
+      "invariant": "名字消失，已借图仍可交付",
+      "observable": "名字消失，已借图仍可交付；错版拒绝撤下",
+      "primary_mechanism": "delete_removal",
+      "workflow_ids": [
+        "remove"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/catalog.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/catalog.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "remove",
+          "retire",
+          "borrow"
+        ]
+      },
+      "extension_seam_id": "at-remove"
+    },
+    {
+      "id": "search-2",
+      "task_type": "功能开发",
+      "capability_family": "组合检索",
+      "subject": "门槛派生",
+      "state": "非整字节窗口及差集次序",
+      "invariant": "返回命中及升序首段",
+      "observable": "返回命中及升序首段；重复选词拒绝",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "search"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "query",
+          "combine",
+          "borrow"
+        ]
+      },
+      "extension_seam_id": "at-search"
+    },
+    {
+      "id": "rank-2",
+      "task_type": "功能开发",
+      "capability_family": "命中取号",
+      "subject": "分位定位",
+      "state": "片边界稀疏度与局部名次不同",
+      "invariant": "按名次给编号或空",
+      "observable": "按名次给编号或空；非正名次拒绝",
+      "primary_mechanism": "ranking_reorder",
+      "workflow_ids": [
+        "rank"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "nth",
+          "query",
+          "combine"
+        ]
+      },
+      "extension_seam_id": "at-rank"
+    },
+    {
+      "id": "locate-2",
+      "task_type": "功能开发",
+      "capability_family": "逐号点查",
+      "subject": "归属证据",
+      "state": "重复编号与多词同位",
+      "invariant": "命中词逐项保序",
+      "observable": "命中词逐项保序；非法编号拒绝",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "locate"
+      ],
+      "source_anchors": [
+        "furrow/probes.py",
+        "furrow/readers.py",
+        "furrow/inputs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/probes.py",
+          "furrow/readers.py",
+          "furrow/inputs.py"
+        ],
+        "functions": [
+          "locate",
+          "versions",
+          "number"
+        ]
+      },
+      "extension_seam_id": "at-locate"
+    },
+    {
+      "id": "raw-2",
+      "task_type": "功能开发",
+      "capability_family": "整图下载",
+      "subject": "差量传输",
+      "state": "下游接收速度决定持有时长",
+      "invariant": "输出旧版完整字节",
+      "observable": "输出旧版完整字节；缺词拒绝下载",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "raw"
+      ],
+      "source_anchors": [
+        "furrow/raw.py",
+        "furrow/readers.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/raw.py",
+          "furrow/readers.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "stream",
+          "borrow",
+          "retire"
+        ]
+      },
+      "extension_seam_id": "at-raw"
+    },
+    {
+      "id": "verify-2",
+      "task_type": "功能开发",
+      "capability_family": "在线复核",
+      "subject": "内容见证",
+      "state": "全图读取会触及零页",
+      "invariant": "返回版号和一致性",
+      "observable": "返回版号和一致性；不存在的词拒绝",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "verify"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/readers.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/readers.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "verify",
+          "borrow",
+          "Posting"
+        ]
+      },
+      "extension_seam_id": "at-verify"
+    },
+    {
+      "id": "footprint-2",
+      "task_type": "功能开发",
+      "capability_family": "页窗采样",
+      "subject": "页热分层",
+      "state": "读过的零页与私有写页不同",
+      "invariant": "非空页及驻留空页分列",
+      "observable": "非空页及驻留空页分列；倒置范围拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "footprint"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/physical.py",
+        "furrow/pages.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/physical.py",
+          "furrow/pages.py"
+        ],
+        "functions": [
+          "footprint",
+          "census",
+          "empty_spans"
+        ]
+      },
+      "extension_seam_id": "at-footprint"
+    },
+    {
+      "id": "configure-2",
+      "task_type": "功能开发",
+      "capability_family": "切换新词档位",
+      "subject": "自动配额",
+      "state": "新配置与旧图并存",
+      "invariant": "后装词采用新档",
+      "observable": "后装词采用新档；旧代写入冲突",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "configure"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/policy.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/policy.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "configure",
+          "change",
+          "Posting"
+        ]
+      },
+      "extension_seam_id": "at-configure"
+    },
+    {
+      "id": "restore-2",
+      "task_type": "功能开发",
+      "capability_family": "恢复旧档",
+      "subject": "整组复原",
+      "state": "恢复相同档位不能复用旧代",
+      "invariant": "设置恢复但代号递增",
+      "observable": "设置恢复但代号递增；已淘汰目标拒绝",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "restore"
+      ],
+      "source_anchors": [
+        "furrow/policy.py",
+        "furrow/tuning.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/policy.py",
+          "furrow/tuning.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "change",
+          "configure",
+          "snapshot"
+        ]
+      },
+      "extension_seam_id": "at-restore"
+    },
+    {
+      "id": "tune-2",
+      "task_type": "功能开发",
+      "capability_family": "存量调驻",
+      "subject": "区间调驻",
+      "state": "空页退还时查询可能再读",
+      "invariant": "值不变并返回处理页数",
+      "observable": "值不变并返回处理页数；过期请求不调驻",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "tune"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/pages.py",
+        "furrow/packing.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/pages.py",
+          "furrow/packing.py"
+        ],
+        "functions": [
+          "tune",
+          "apply",
+          "occupied"
+        ]
+      },
+      "extension_seam_id": "at-tune"
+    },
+    {
+      "id": "state-2",
+      "task_type": "功能开发",
+      "capability_family": "目录清点",
+      "subject": "联读租期",
+      "state": "构造占用和可查数量有差别",
+      "invariant": "显示图位与版本归属",
+      "observable": "显示图位与版本归属；传入非对象拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "state"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/routes.py",
+        "furrow/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/routes.py",
+          "furrow/policy.py"
+        ],
+        "functions": [
+          "snapshot",
+          "handle_action",
+          "current"
+        ]
+      },
+      "extension_seam_id": "at-state"
+    },
+    {
+      "id": "memory-2",
+      "task_type": "功能开发",
+      "capability_family": "进程用量取证",
+      "subject": "驻留额度",
+      "state": "采样时进程其他分配并存",
+      "invariant": "返回页宽和累计故障",
+      "observable": "返回页宽和累计故障；系统统计不可用报错",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "memory"
+      ],
+      "source_anchors": [
+        "furrow/physical.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/physical.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "memory",
+          "handle_action"
+        ]
+      },
+      "extension_seam_id": "at-memory"
+    },
+    {
+      "id": "journal-2",
+      "task_type": "功能开发",
+      "capability_family": "在途与完成追踪",
+      "subject": "时序订阅",
+      "state": "完成乱序且历史有界",
+      "invariant": "可见成功与冲突的耗时",
+      "observable": "可见成功与冲突的耗时；记录缺词和错版响应",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "journal"
+      ],
+      "source_anchors": [
+        "furrow/journal.py",
+        "furrow/httpd.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/journal.py",
+          "furrow/httpd.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "begin",
+          "finish",
+          "invoke"
+        ]
+      },
+      "extension_seam_id": "at-journal"
+    },
+    {
+      "id": "publish-3",
+      "task_type": "功能优化",
+      "capability_family": "区间装词",
+      "subject": "输入折叠",
+      "state": "边缘同字节多段与整页标识",
+      "invariant": "乱序相交只算一次",
+      "observable": "乱序相交只算一次；越界整词拒绝",
+      "primary_mechanism": "batch_transaction",
+      "workflow_ids": [
+        "publish"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/posting.py",
+        "furrow/packing.py",
+        "furrow/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/posting.py",
+          "furrow/packing.py",
+          "furrow/intervals.py"
+        ],
+        "functions": [
+          "publish",
+          "fill",
+          "normalize"
+        ]
+      }
+    },
+    {
+      "id": "replace-3",
+      "task_type": "功能优化",
+      "capability_family": "同名换版",
+      "subject": "换版兼并",
+      "state": "构造峰值与读引用退出不同步",
+      "invariant": "新查见新版，旧读仍可完成",
+      "observable": "新查见新版，旧读仍可完成；旧版号或满位拒绝",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "replace"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/edition.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/edition.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "match",
+          "publish",
+          "retire"
+        ]
+      }
+    },
+    {
+      "id": "remove-3",
+      "task_type": "功能优化",
+      "capability_family": "撤词",
+      "subject": "撤词等待",
+      "state": "停止接新读与旧读退出时点分开",
+      "invariant": "名字消失，已借图仍可交付",
+      "observable": "名字消失，已借图仍可交付；错版拒绝撤下",
+      "primary_mechanism": "delete_removal",
+      "workflow_ids": [
+        "remove"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/catalog.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/catalog.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "remove",
+          "retire",
+          "borrow"
+        ]
+      }
+    },
+    {
+      "id": "search-3",
+      "task_type": "功能优化",
+      "capability_family": "组合检索",
+      "subject": "窗口差集",
+      "state": "非整字节窗口及差集次序",
+      "invariant": "返回命中及升序首段",
+      "observable": "返回命中及升序首段；重复选词拒绝",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "search"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "query",
+          "combine",
+          "borrow"
+        ]
+      }
+    },
+    {
+      "id": "rank-3",
+      "task_type": "功能优化",
+      "capability_family": "命中取号",
+      "subject": "逆向取号",
+      "state": "片边界稀疏度与局部名次不同",
+      "invariant": "按名次给编号或空",
+      "observable": "按名次给编号或空；非正名次拒绝",
+      "primary_mechanism": "ranking_reorder",
+      "workflow_ids": [
+        "rank"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "nth",
+          "query",
+          "combine"
+        ]
+      }
+    },
+    {
+      "id": "locate-3",
+      "task_type": "功能优化",
+      "capability_family": "逐号点查",
+      "subject": "重复点查",
+      "state": "重复编号与多词同位",
+      "invariant": "命中词逐项保序",
+      "observable": "命中词逐项保序；非法编号拒绝",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "locate"
+      ],
+      "source_anchors": [
+        "furrow/probes.py",
+        "furrow/readers.py",
+        "furrow/inputs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/probes.py",
+          "furrow/readers.py",
+          "furrow/inputs.py"
+        ],
+        "functions": [
+          "locate",
+          "versions",
+          "number"
+        ]
+      }
+    },
+    {
+      "id": "raw-3",
+      "task_type": "功能优化",
+      "capability_family": "整图下载",
+      "subject": "接续交付",
+      "state": "下游接收速度决定持有时长",
+      "invariant": "输出旧版完整字节",
+      "observable": "输出旧版完整字节；缺词拒绝下载",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "raw"
+      ],
+      "source_anchors": [
+        "furrow/raw.py",
+        "furrow/readers.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/raw.py",
+          "furrow/readers.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "stream",
+          "borrow",
+          "retire"
+        ]
+      }
+    },
+    {
+      "id": "verify-3",
+      "task_type": "功能优化",
+      "capability_family": "在线复核",
+      "subject": "重读影响",
+      "state": "全图读取会触及零页",
+      "invariant": "返回版号和一致性",
+      "observable": "返回版号和一致性；不存在的词拒绝",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "verify"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/readers.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/readers.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "verify",
+          "borrow",
+          "Posting"
+        ]
+      }
+    },
+    {
+      "id": "footprint-3",
+      "task_type": "功能优化",
+      "capability_family": "页窗采样",
+      "subject": "页窗复测",
+      "state": "读过的零页与私有写页不同",
+      "invariant": "非空页及驻留空页分列",
+      "observable": "非空页及驻留空页分列；倒置范围拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "footprint"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/physical.py",
+        "furrow/pages.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/physical.py",
+          "furrow/pages.py"
+        ],
+        "functions": [
+          "footprint",
+          "census",
+          "empty_spans"
+        ]
+      }
+    },
+    {
+      "id": "configure-3",
+      "task_type": "功能优化",
+      "capability_family": "切换新词档位",
+      "subject": "生效范围",
+      "state": "新配置与旧图并存",
+      "invariant": "后装词采用新档",
+      "observable": "后装词采用新档；旧代写入冲突",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "configure"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/policy.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/policy.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "configure",
+          "change",
+          "Posting"
+        ]
+      }
+    },
+    {
+      "id": "restore-3",
+      "task_type": "功能优化",
+      "capability_family": "恢复旧档",
+      "subject": "恢复边界",
+      "state": "恢复相同档位不能复用旧代",
+      "invariant": "设置恢复但代号递增",
+      "observable": "设置恢复但代号递增；已淘汰目标拒绝",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "restore"
+      ],
+      "source_anchors": [
+        "furrow/policy.py",
+        "furrow/tuning.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/policy.py",
+          "furrow/tuning.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "change",
+          "configure",
+          "snapshot"
+        ]
+      }
+    },
+    {
+      "id": "tune-3",
+      "task_type": "功能优化",
+      "capability_family": "存量调驻",
+      "subject": "热区保留",
+      "state": "空页退还时查询可能再读",
+      "invariant": "值不变并返回处理页数",
+      "observable": "值不变并返回处理页数；过期请求不调驻",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "tune"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/pages.py",
+        "furrow/packing.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/pages.py",
+          "furrow/packing.py"
+        ],
+        "functions": [
+          "tune",
+          "apply",
+          "occupied"
+        ]
+      }
+    },
+    {
+      "id": "state-3",
+      "task_type": "功能优化",
+      "capability_family": "目录清点",
+      "subject": "图位核算",
+      "state": "构造占用和可查数量有差别",
+      "invariant": "显示图位与版本归属",
+      "observable": "显示图位与版本归属；传入非对象拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "state"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/routes.py",
+        "furrow/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/routes.py",
+          "furrow/policy.py"
+        ],
+        "functions": [
+          "snapshot",
+          "handle_action",
+          "current"
+        ]
+      }
+    },
+    {
+      "id": "memory-3",
+      "task_type": "功能优化",
+      "capability_family": "进程用量取证",
+      "subject": "采样口径",
+      "state": "采样时进程其他分配并存",
+      "invariant": "返回页宽和累计故障",
+      "observable": "返回页宽和累计故障；系统统计不可用报错",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "memory"
+      ],
+      "source_anchors": [
+        "furrow/physical.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/physical.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "memory",
+          "handle_action"
+        ]
+      }
+    },
+    {
+      "id": "journal-3",
+      "task_type": "功能优化",
+      "capability_family": "在途与完成追踪",
+      "subject": "冲突追溯",
+      "state": "完成乱序且历史有界",
+      "invariant": "可见成功与冲突的耗时",
+      "observable": "可见成功与冲突的耗时；记录缺词和错版响应",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "journal"
+      ],
+      "source_anchors": [
+        "furrow/journal.py",
+        "furrow/httpd.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/journal.py",
+          "furrow/httpd.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "begin",
+          "finish",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "id": "publish-4",
+      "task_type": "代码重构",
+      "capability_family": "区间装词",
+      "subject": "位段构造",
+      "state": "边缘同字节多段与整页标识",
+      "invariant": "乱序相交只算一次",
+      "observable": "乱序相交只算一次；越界整词拒绝",
+      "primary_mechanism": "batch_transaction",
+      "workflow_ids": [
+        "publish"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/posting.py",
+        "furrow/packing.py",
+        "furrow/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/posting.py",
+          "furrow/packing.py",
+          "furrow/intervals.py"
+        ],
+        "functions": [
+          "publish",
+          "fill",
+          "normalize"
+        ]
+      }
+    },
+    {
+      "id": "replace-4",
+      "task_type": "代码重构",
+      "capability_family": "同名换版",
+      "subject": "绑定交替",
+      "state": "构造峰值与读引用退出不同步",
+      "invariant": "新查见新版，旧读仍可完成",
+      "observable": "新查见新版，旧读仍可完成；旧版号或满位拒绝",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "replace"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/edition.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/edition.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "match",
+          "publish",
+          "retire"
+        ]
+      }
+    },
+    {
+      "id": "remove-4",
+      "task_type": "代码重构",
+      "capability_family": "撤词",
+      "subject": "退出清理",
+      "state": "停止接新读与旧读退出时点分开",
+      "invariant": "名字消失，已借图仍可交付",
+      "observable": "名字消失，已借图仍可交付；错版拒绝撤下",
+      "primary_mechanism": "delete_removal",
+      "workflow_ids": [
+        "remove"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/catalog.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/catalog.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "remove",
+          "retire",
+          "borrow"
+        ]
+      }
+    },
+    {
+      "id": "search-4",
+      "task_type": "代码重构",
+      "capability_family": "组合检索",
+      "subject": "选词封装",
+      "state": "非整字节窗口及差集次序",
+      "invariant": "返回命中及升序首段",
+      "observable": "返回命中及升序首段；重复选词拒绝",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "search"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "query",
+          "combine",
+          "borrow"
+        ]
+      }
+    },
+    {
+      "id": "rank-4",
+      "task_type": "代码重构",
+      "capability_family": "命中取号",
+      "subject": "片内查找",
+      "state": "片边界稀疏度与局部名次不同",
+      "invariant": "按名次给编号或空",
+      "observable": "按名次给编号或空；非正名次拒绝",
+      "primary_mechanism": "ranking_reorder",
+      "workflow_ids": [
+        "rank"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "nth",
+          "query",
+          "combine"
+        ]
+      }
+    },
+    {
+      "id": "locate-4",
+      "task_type": "代码重构",
+      "capability_family": "逐号点查",
+      "subject": "命中投影",
+      "state": "重复编号与多词同位",
+      "invariant": "命中词逐项保序",
+      "observable": "命中词逐项保序；非法编号拒绝",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "locate"
+      ],
+      "source_anchors": [
+        "furrow/probes.py",
+        "furrow/readers.py",
+        "furrow/inputs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/probes.py",
+          "furrow/readers.py",
+          "furrow/inputs.py"
+        ],
+        "functions": [
+          "locate",
+          "versions",
+          "number"
+        ]
+      }
+    },
+    {
+      "id": "raw-4",
+      "task_type": "代码重构",
+      "capability_family": "整图下载",
+      "subject": "读引用归还",
+      "state": "下游接收速度决定持有时长",
+      "invariant": "输出旧版完整字节",
+      "observable": "输出旧版完整字节；缺词拒绝下载",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "raw"
+      ],
+      "source_anchors": [
+        "furrow/raw.py",
+        "furrow/readers.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/raw.py",
+          "furrow/readers.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "stream",
+          "borrow",
+          "retire"
+        ]
+      }
+    },
+    {
+      "id": "verify-4",
+      "task_type": "代码重构",
+      "capability_family": "在线复核",
+      "subject": "摘要归属",
+      "state": "全图读取会触及零页",
+      "invariant": "返回版号和一致性",
+      "observable": "返回版号和一致性；不存在的词拒绝",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "verify"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/readers.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/readers.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "verify",
+          "borrow",
+          "Posting"
+        ]
+      }
+    },
+    {
+      "id": "footprint-4",
+      "task_type": "代码重构",
+      "capability_family": "页窗采样",
+      "subject": "页域计算",
+      "state": "读过的零页与私有写页不同",
+      "invariant": "非空页及驻留空页分列",
+      "observable": "非空页及驻留空页分列；倒置范围拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "footprint"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/physical.py",
+        "furrow/pages.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/physical.py",
+          "furrow/pages.py"
+        ],
+        "functions": [
+          "footprint",
+          "census",
+          "empty_spans"
+        ]
+      }
+    },
+    {
+      "id": "configure-4",
+      "task_type": "代码重构",
+      "capability_family": "切换新词档位",
+      "subject": "设置所有权",
+      "state": "新配置与旧图并存",
+      "invariant": "后装词采用新档",
+      "observable": "后装词采用新档；旧代写入冲突",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "configure"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/policy.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/policy.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "configure",
+          "change",
+          "Posting"
+        ]
+      }
+    },
+    {
+      "id": "restore-4",
+      "task_type": "代码重构",
+      "capability_family": "恢复旧档",
+      "subject": "历史遴选",
+      "state": "恢复相同档位不能复用旧代",
+      "invariant": "设置恢复但代号递增",
+      "observable": "设置恢复但代号递增；已淘汰目标拒绝",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "restore"
+      ],
+      "source_anchors": [
+        "furrow/policy.py",
+        "furrow/tuning.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/policy.py",
+          "furrow/tuning.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "change",
+          "configure",
+          "snapshot"
+        ]
+      }
+    },
+    {
+      "id": "tune-4",
+      "task_type": "代码重构",
+      "capability_family": "存量调驻",
+      "subject": "空页职责",
+      "state": "空页退还时查询可能再读",
+      "invariant": "值不变并返回处理页数",
+      "observable": "值不变并返回处理页数；过期请求不调驻",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "tune"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/pages.py",
+        "furrow/packing.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/pages.py",
+          "furrow/packing.py"
+        ],
+        "functions": [
+          "tune",
+          "apply",
+          "occupied"
+        ]
+      }
+    },
+    {
+      "id": "state-4",
+      "task_type": "代码重构",
+      "capability_family": "目录清点",
+      "subject": "占位核算",
+      "state": "构造占用和可查数量有差别",
+      "invariant": "显示图位与版本归属",
+      "observable": "显示图位与版本归属；传入非对象拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "state"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/routes.py",
+        "furrow/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/routes.py",
+          "furrow/policy.py"
+        ],
+        "functions": [
+          "snapshot",
+          "handle_action",
+          "current"
+        ]
+      }
+    },
+    {
+      "id": "memory-4",
+      "task_type": "代码重构",
+      "capability_family": "进程用量取证",
+      "subject": "系统计量",
+      "state": "采样时进程其他分配并存",
+      "invariant": "返回页宽和累计故障",
+      "observable": "返回页宽和累计故障；系统统计不可用报错",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "memory"
+      ],
+      "source_anchors": [
+        "furrow/physical.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/physical.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "memory",
+          "handle_action"
+        ]
+      }
+    },
+    {
+      "id": "journal-4",
+      "task_type": "代码重构",
+      "capability_family": "在途与完成追踪",
+      "subject": "结束记录",
+      "state": "完成乱序且历史有界",
+      "invariant": "可见成功与冲突的耗时",
+      "observable": "可见成功与冲突的耗时；记录缺词和错版响应",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "journal"
+      ],
+      "source_anchors": [
+        "furrow/journal.py",
+        "furrow/httpd.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/journal.py",
+          "furrow/httpd.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "begin",
+          "finish",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "id": "publish-5",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "区间装词",
+      "subject": "位序编码",
+      "state": "边缘同字节多段与整页标识",
+      "invariant": "乱序相交只算一次",
+      "observable": "乱序相交只算一次；越界整词拒绝",
+      "primary_mechanism": "batch_transaction",
+      "workflow_ids": [
+        "publish"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/posting.py",
+        "furrow/packing.py",
+        "furrow/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/posting.py",
+          "furrow/packing.py",
+          "furrow/intervals.py"
+        ],
+        "functions": [
+          "publish",
+          "fill",
+          "normalize"
+        ]
+      }
+    },
+    {
+      "id": "replace-5",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "同名换版",
+      "subject": "旧新表示",
+      "state": "构造峰值与读引用退出不同步",
+      "invariant": "新查见新版，旧读仍可完成",
+      "observable": "新查见新版，旧读仍可完成；旧版号或满位拒绝",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "replace"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/edition.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/edition.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "match",
+          "publish",
+          "retire"
+        ]
+      }
+    },
+    {
+      "id": "remove-5",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "撤词",
+      "subject": "撤销资源",
+      "state": "停止接新读与旧读退出时点分开",
+      "invariant": "名字消失，已借图仍可交付",
+      "observable": "名字消失，已借图仍可交付；错版拒绝撤下",
+      "primary_mechanism": "delete_removal",
+      "workflow_ids": [
+        "remove"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/catalog.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/catalog.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "remove",
+          "retire",
+          "borrow"
+        ]
+      }
+    },
+    {
+      "id": "search-5",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "组合检索",
+      "subject": "集合后端",
+      "state": "非整字节窗口及差集次序",
+      "invariant": "返回命中及升序首段",
+      "observable": "返回命中及升序首段；重复选词拒绝",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "search"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "query",
+          "combine",
+          "borrow"
+        ]
+      }
+    },
+    {
+      "id": "rank-5",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "命中取号",
+      "subject": "顺位兼容",
+      "state": "片边界稀疏度与局部名次不同",
+      "invariant": "按名次给编号或空",
+      "observable": "按名次给编号或空；非正名次拒绝",
+      "primary_mechanism": "ranking_reorder",
+      "workflow_ids": [
+        "rank"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "nth",
+          "query",
+          "combine"
+        ]
+      }
+    },
+    {
+      "id": "locate-5",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "逐号点查",
+      "subject": "号位偏移",
+      "state": "重复编号与多词同位",
+      "invariant": "命中词逐项保序",
+      "observable": "命中词逐项保序；非法编号拒绝",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "locate"
+      ],
+      "source_anchors": [
+        "furrow/probes.py",
+        "furrow/readers.py",
+        "furrow/inputs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/probes.py",
+          "furrow/readers.py",
+          "furrow/inputs.py"
+        ],
+        "functions": [
+          "locate",
+          "versions",
+          "number"
+        ]
+      }
+    },
+    {
+      "id": "raw-5",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "整图下载",
+      "subject": "原图契约",
+      "state": "下游接收速度决定持有时长",
+      "invariant": "输出旧版完整字节",
+      "observable": "输出旧版完整字节；缺词拒绝下载",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "raw"
+      ],
+      "source_anchors": [
+        "furrow/raw.py",
+        "furrow/readers.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/raw.py",
+          "furrow/readers.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "stream",
+          "borrow",
+          "retire"
+        ]
+      }
+    },
+    {
+      "id": "verify-5",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "在线复核",
+      "subject": "哈希兼容",
+      "state": "全图读取会触及零页",
+      "invariant": "返回版号和一致性",
+      "observable": "返回版号和一致性；不存在的词拒绝",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "verify"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/readers.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/readers.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "verify",
+          "borrow",
+          "Posting"
+        ]
+      }
+    },
+    {
+      "id": "footprint-5",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "页窗采样",
+      "subject": "驻留定义",
+      "state": "读过的零页与私有写页不同",
+      "invariant": "非空页及驻留空页分列",
+      "observable": "非空页及驻留空页分列；倒置范围拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "footprint"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/physical.py",
+        "furrow/pages.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/physical.py",
+          "furrow/pages.py"
+        ],
+        "functions": [
+          "footprint",
+          "census",
+          "empty_spans"
+        ]
+      }
+    },
+    {
+      "id": "configure-5",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "切换新词档位",
+      "subject": "选档映射",
+      "state": "新配置与旧图并存",
+      "invariant": "后装词采用新档",
+      "observable": "后装词采用新档；旧代写入冲突",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "configure"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/policy.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/policy.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "configure",
+          "change",
+          "Posting"
+        ]
+      }
+    },
+    {
+      "id": "restore-5",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "恢复旧档",
+      "subject": "旧代解释",
+      "state": "恢复相同档位不能复用旧代",
+      "invariant": "设置恢复但代号递增",
+      "observable": "设置恢复但代号递增；已淘汰目标拒绝",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "restore"
+      ],
+      "source_anchors": [
+        "furrow/policy.py",
+        "furrow/tuning.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/policy.py",
+          "furrow/tuning.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "change",
+          "configure",
+          "snapshot"
+        ]
+      }
+    },
+    {
+      "id": "tune-5",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "存量调驻",
+      "subject": "写触语义",
+      "state": "空页退还时查询可能再读",
+      "invariant": "值不变并返回处理页数",
+      "observable": "值不变并返回处理页数；过期请求不调驻",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "tune"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/pages.py",
+        "furrow/packing.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/pages.py",
+          "furrow/packing.py"
+        ],
+        "functions": [
+          "tune",
+          "apply",
+          "occupied"
+        ]
+      }
+    },
+    {
+      "id": "state-5",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "目录清点",
+      "subject": "目录兼容",
+      "state": "构造占用和可查数量有差别",
+      "invariant": "显示图位与版本归属",
+      "observable": "显示图位与版本归属；传入非对象拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "state"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/routes.py",
+        "furrow/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/routes.py",
+          "furrow/policy.py"
+        ],
+        "functions": [
+          "snapshot",
+          "handle_action",
+          "current"
+        ]
+      }
+    },
+    {
+      "id": "memory-5",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "进程用量取证",
+      "subject": "页宽适配",
+      "state": "采样时进程其他分配并存",
+      "invariant": "返回页宽和累计故障",
+      "observable": "返回页宽和累计故障；系统统计不可用报错",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "memory"
+      ],
+      "source_anchors": [
+        "furrow/physical.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/physical.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "memory",
+          "handle_action"
+        ]
+      }
+    },
+    {
+      "id": "journal-5",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "在途与完成追踪",
+      "subject": "计时协议",
+      "state": "完成乱序且历史有界",
+      "invariant": "可见成功与冲突的耗时",
+      "observable": "可见成功与冲突的耗时；记录缺词和错版响应",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "journal"
+      ],
+      "source_anchors": [
+        "furrow/journal.py",
+        "furrow/httpd.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/journal.py",
+          "furrow/httpd.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "begin",
+          "finish",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "id": "publish-6",
+      "task_type": "质量保障",
+      "capability_family": "区间装词",
+      "subject": "跨字节相邻",
+      "state": "边缘同字节多段与整页标识",
+      "invariant": "乱序相交只算一次",
+      "observable": "乱序相交只算一次；越界整词拒绝",
+      "primary_mechanism": "batch_transaction",
+      "workflow_ids": [
+        "publish"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/posting.py",
+        "furrow/packing.py",
+        "furrow/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/posting.py",
+          "furrow/packing.py",
+          "furrow/intervals.py"
+        ],
+        "functions": [
+          "publish",
+          "fill",
+          "normalize"
+        ]
+      }
+    },
+    {
+      "id": "replace-6",
+      "task_type": "质量保障",
+      "capability_family": "同名换版",
+      "subject": "满位冲突",
+      "state": "构造峰值与读引用退出不同步",
+      "invariant": "新查见新版，旧读仍可完成",
+      "observable": "新查见新版，旧读仍可完成；旧版号或满位拒绝",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "replace"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/edition.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/edition.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "match",
+          "publish",
+          "retire"
+        ]
+      }
+    },
+    {
+      "id": "remove-6",
+      "task_type": "质量保障",
+      "capability_family": "撤词",
+      "subject": "末读归还",
+      "state": "停止接新读与旧读退出时点分开",
+      "invariant": "名字消失，已借图仍可交付",
+      "observable": "名字消失，已借图仍可交付；错版拒绝撤下",
+      "primary_mechanism": "delete_removal",
+      "workflow_ids": [
+        "remove"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/catalog.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/catalog.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "remove",
+          "retire",
+          "borrow"
+        ]
+      }
+    },
+    {
+      "id": "search-6",
+      "task_type": "质量保障",
+      "capability_family": "组合检索",
+      "subject": "差集端点",
+      "state": "非整字节窗口及差集次序",
+      "invariant": "返回命中及升序首段",
+      "observable": "返回命中及升序首段；重复选词拒绝",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "search"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "query",
+          "combine",
+          "borrow"
+        ]
+      }
+    },
+    {
+      "id": "rank-6",
+      "task_type": "质量保障",
+      "capability_family": "命中取号",
+      "subject": "分片首尾",
+      "state": "片边界稀疏度与局部名次不同",
+      "invariant": "按名次给编号或空",
+      "observable": "按名次给编号或空；非正名次拒绝",
+      "primary_mechanism": "ranking_reorder",
+      "workflow_ids": [
+        "rank"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "nth",
+          "query",
+          "combine"
+        ]
+      }
+    },
+    {
+      "id": "locate-6",
+      "task_type": "质量保障",
+      "capability_family": "逐号点查",
+      "subject": "重复位置",
+      "state": "重复编号与多词同位",
+      "invariant": "命中词逐项保序",
+      "observable": "命中词逐项保序；非法编号拒绝",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "locate"
+      ],
+      "source_anchors": [
+        "furrow/probes.py",
+        "furrow/readers.py",
+        "furrow/inputs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/probes.py",
+          "furrow/readers.py",
+          "furrow/inputs.py"
+        ],
+        "functions": [
+          "locate",
+          "versions",
+          "number"
+        ]
+      }
+    },
+    {
+      "id": "raw-6",
+      "task_type": "质量保障",
+      "capability_family": "整图下载",
+      "subject": "半途断开",
+      "state": "下游接收速度决定持有时长",
+      "invariant": "输出旧版完整字节",
+      "observable": "输出旧版完整字节；缺词拒绝下载",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "raw"
+      ],
+      "source_anchors": [
+        "furrow/raw.py",
+        "furrow/readers.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/raw.py",
+          "furrow/readers.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "stream",
+          "borrow",
+          "retire"
+        ]
+      }
+    },
+    {
+      "id": "verify-6",
+      "task_type": "质量保障",
+      "capability_family": "在线复核",
+      "subject": "整图比对",
+      "state": "全图读取会触及零页",
+      "invariant": "返回版号和一致性",
+      "observable": "返回版号和一致性；不存在的词拒绝",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "verify"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/readers.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/readers.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "verify",
+          "borrow",
+          "Posting"
+        ]
+      }
+    },
+    {
+      "id": "footprint-6",
+      "task_type": "质量保障",
+      "capability_family": "页窗采样",
+      "subject": "零页重入",
+      "state": "读过的零页与私有写页不同",
+      "invariant": "非空页及驻留空页分列",
+      "observable": "非空页及驻留空页分列；倒置范围拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "footprint"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/physical.py",
+        "furrow/pages.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/physical.py",
+          "furrow/pages.py"
+        ],
+        "functions": [
+          "footprint",
+          "census",
+          "empty_spans"
+        ]
+      }
+    },
+    {
+      "id": "configure-6",
+      "task_type": "质量保障",
+      "capability_family": "切换新词档位",
+      "subject": "陈旧代写",
+      "state": "新配置与旧图并存",
+      "invariant": "后装词采用新档",
+      "observable": "后装词采用新档；旧代写入冲突",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "configure"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/policy.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/policy.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "configure",
+          "change",
+          "Posting"
+        ]
+      }
+    },
+    {
+      "id": "restore-6",
+      "task_type": "质量保障",
+      "capability_family": "恢复旧档",
+      "subject": "历史淘汰",
+      "state": "恢复相同档位不能复用旧代",
+      "invariant": "设置恢复但代号递增",
+      "observable": "设置恢复但代号递增；已淘汰目标拒绝",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "restore"
+      ],
+      "source_anchors": [
+        "furrow/policy.py",
+        "furrow/tuning.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/policy.py",
+          "furrow/tuning.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "change",
+          "configure",
+          "snapshot"
+        ]
+      }
+    },
+    {
+      "id": "tune-6",
+      "task_type": "质量保障",
+      "capability_family": "存量调驻",
+      "subject": "改档交叠",
+      "state": "空页退还时查询可能再读",
+      "invariant": "值不变并返回处理页数",
+      "observable": "值不变并返回处理页数；过期请求不调驻",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "tune"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/pages.py",
+        "furrow/packing.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/pages.py",
+          "furrow/packing.py"
+        ],
+        "functions": [
+          "tune",
+          "apply",
+          "occupied"
+        ]
+      }
+    },
+    {
+      "id": "state-6",
+      "task_type": "质量保障",
+      "capability_family": "目录清点",
+      "subject": "建造可见性",
+      "state": "构造占用和可查数量有差别",
+      "invariant": "显示图位与版本归属",
+      "observable": "显示图位与版本归属；传入非对象拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "state"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/routes.py",
+        "furrow/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/routes.py",
+          "furrow/policy.py"
+        ],
+        "functions": [
+          "snapshot",
+          "handle_action",
+          "current"
+        ]
+      }
+    },
+    {
+      "id": "memory-6",
+      "task_type": "质量保障",
+      "capability_family": "进程用量取证",
+      "subject": "缺页增量",
+      "state": "采样时进程其他分配并存",
+      "invariant": "返回页宽和累计故障",
+      "observable": "返回页宽和累计故障；系统统计不可用报错",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "memory"
+      ],
+      "source_anchors": [
+        "furrow/physical.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/physical.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "memory",
+          "handle_action"
+        ]
+      }
+    },
+    {
+      "id": "journal-6",
+      "task_type": "质量保障",
+      "capability_family": "在途与完成追踪",
+      "subject": "完成乱序",
+      "state": "完成乱序且历史有界",
+      "invariant": "可见成功与冲突的耗时",
+      "observable": "可见成功与冲突的耗时；记录缺词和错版响应",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "journal"
+      ],
+      "source_anchors": [
+        "furrow/journal.py",
+        "furrow/httpd.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/journal.py",
+          "furrow/httpd.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "begin",
+          "finish",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "id": "publish-7",
+      "task_type": "项目维护",
+      "capability_family": "区间装词",
+      "subject": "装词约定",
+      "state": "边缘同字节多段与整页标识",
+      "invariant": "乱序相交只算一次",
+      "observable": "乱序相交只算一次；越界整词拒绝",
+      "primary_mechanism": "batch_transaction",
+      "workflow_ids": [
+        "publish"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/posting.py",
+        "furrow/packing.py",
+        "furrow/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/posting.py",
+          "furrow/packing.py",
+          "furrow/intervals.py"
+        ],
+        "functions": [
+          "publish",
+          "fill",
+          "normalize"
+        ]
+      }
+    },
+    {
+      "id": "replace-7",
+      "task_type": "项目维护",
+      "capability_family": "同名换版",
+      "subject": "换版窗口",
+      "state": "构造峰值与读引用退出不同步",
+      "invariant": "新查见新版，旧读仍可完成",
+      "observable": "新查见新版，旧读仍可完成；旧版号或满位拒绝",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "replace"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/edition.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/edition.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "match",
+          "publish",
+          "retire"
+        ]
+      }
+    },
+    {
+      "id": "remove-7",
+      "task_type": "项目维护",
+      "capability_family": "撤词",
+      "subject": "撤词时机",
+      "state": "停止接新读与旧读退出时点分开",
+      "invariant": "名字消失，已借图仍可交付",
+      "observable": "名字消失，已借图仍可交付；错版拒绝撤下",
+      "primary_mechanism": "delete_removal",
+      "workflow_ids": [
+        "remove"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/catalog.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/catalog.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "remove",
+          "retire",
+          "borrow"
+        ]
+      }
+    },
+    {
+      "id": "search-7",
+      "task_type": "项目维护",
+      "capability_family": "组合检索",
+      "subject": "运算例解",
+      "state": "非整字节窗口及差集次序",
+      "invariant": "返回命中及升序首段",
+      "observable": "返回命中及升序首段；重复选词拒绝",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "search"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "query",
+          "combine",
+          "borrow"
+        ]
+      }
+    },
+    {
+      "id": "rank-7",
+      "task_type": "项目维护",
+      "capability_family": "命中取号",
+      "subject": "取号边界",
+      "state": "片边界稀疏度与局部名次不同",
+      "invariant": "按名次给编号或空",
+      "observable": "按名次给编号或空；非正名次拒绝",
+      "primary_mechanism": "ranking_reorder",
+      "workflow_ids": [
+        "rank"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "nth",
+          "query",
+          "combine"
+        ]
+      }
+    },
+    {
+      "id": "locate-7",
+      "task_type": "项目维护",
+      "capability_family": "逐号点查",
+      "subject": "点查顺序",
+      "state": "重复编号与多词同位",
+      "invariant": "命中词逐项保序",
+      "observable": "命中词逐项保序；非法编号拒绝",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "locate"
+      ],
+      "source_anchors": [
+        "furrow/probes.py",
+        "furrow/readers.py",
+        "furrow/inputs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/probes.py",
+          "furrow/readers.py",
+          "furrow/inputs.py"
+        ],
+        "functions": [
+          "locate",
+          "versions",
+          "number"
+        ]
+      }
+    },
+    {
+      "id": "raw-7",
+      "task_type": "项目维护",
+      "capability_family": "整图下载",
+      "subject": "下载身份",
+      "state": "下游接收速度决定持有时长",
+      "invariant": "输出旧版完整字节",
+      "observable": "输出旧版完整字节；缺词拒绝下载",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "raw"
+      ],
+      "source_anchors": [
+        "furrow/raw.py",
+        "furrow/readers.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/raw.py",
+          "furrow/readers.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "stream",
+          "borrow",
+          "retire"
+        ]
+      }
+    },
+    {
+      "id": "verify-7",
+      "task_type": "项目维护",
+      "capability_family": "在线复核",
+      "subject": "摘要成本",
+      "state": "全图读取会触及零页",
+      "invariant": "返回版号和一致性",
+      "observable": "返回版号和一致性；不存在的词拒绝",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "verify"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/readers.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/readers.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "verify",
+          "borrow",
+          "Posting"
+        ]
+      }
+    },
+    {
+      "id": "footprint-7",
+      "task_type": "项目维护",
+      "capability_family": "页窗采样",
+      "subject": "采样解释",
+      "state": "读过的零页与私有写页不同",
+      "invariant": "非空页及驻留空页分列",
+      "observable": "非空页及驻留空页分列；倒置范围拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "footprint"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/physical.py",
+        "furrow/pages.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/physical.py",
+          "furrow/pages.py"
+        ],
+        "functions": [
+          "footprint",
+          "census",
+          "empty_spans"
+        ]
+      }
+    },
+    {
+      "id": "configure-7",
+      "task_type": "项目维护",
+      "capability_family": "切换新词档位",
+      "subject": "改档手册",
+      "state": "新配置与旧图并存",
+      "invariant": "后装词采用新档",
+      "observable": "后装词采用新档；旧代写入冲突",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "configure"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/policy.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/policy.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "configure",
+          "change",
+          "Posting"
+        ]
+      }
+    },
+    {
+      "id": "restore-7",
+      "task_type": "项目维护",
+      "capability_family": "恢复旧档",
+      "subject": "恢复范围",
+      "state": "恢复相同档位不能复用旧代",
+      "invariant": "设置恢复但代号递增",
+      "observable": "设置恢复但代号递增；已淘汰目标拒绝",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "restore"
+      ],
+      "source_anchors": [
+        "furrow/policy.py",
+        "furrow/tuning.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/policy.py",
+          "furrow/tuning.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "change",
+          "configure",
+          "snapshot"
+        ]
+      }
+    },
+    {
+      "id": "tune-7",
+      "task_type": "项目维护",
+      "capability_family": "存量调驻",
+      "subject": "存量交接",
+      "state": "空页退还时查询可能再读",
+      "invariant": "值不变并返回处理页数",
+      "observable": "值不变并返回处理页数；过期请求不调驻",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "tune"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/pages.py",
+        "furrow/packing.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/pages.py",
+          "furrow/packing.py"
+        ],
+        "functions": [
+          "tune",
+          "apply",
+          "occupied"
+        ]
+      }
+    },
+    {
+      "id": "state-7",
+      "task_type": "项目维护",
+      "capability_family": "目录清点",
+      "subject": "目录读法",
+      "state": "构造占用和可查数量有差别",
+      "invariant": "显示图位与版本归属",
+      "observable": "显示图位与版本归属；传入非对象拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "state"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/routes.py",
+        "furrow/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/routes.py",
+          "furrow/policy.py"
+        ],
+        "functions": [
+          "snapshot",
+          "handle_action",
+          "current"
+        ]
+      }
+    },
+    {
+      "id": "memory-7",
+      "task_type": "项目维护",
+      "capability_family": "进程用量取证",
+      "subject": "内核条件",
+      "state": "采样时进程其他分配并存",
+      "invariant": "返回页宽和累计故障",
+      "observable": "返回页宽和累计故障；系统统计不可用报错",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "memory"
+      ],
+      "source_anchors": [
+        "furrow/physical.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/physical.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "memory",
+          "handle_action"
+        ]
+      }
+    },
+    {
+      "id": "journal-7",
+      "task_type": "项目维护",
+      "capability_family": "在途与完成追踪",
+      "subject": "记录保留",
+      "state": "完成乱序且历史有界",
+      "invariant": "可见成功与冲突的耗时",
+      "observable": "可见成功与冲突的耗时；记录缺词和错版响应",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "journal"
+      ],
+      "source_anchors": [
+        "furrow/journal.py",
+        "furrow/httpd.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/journal.py",
+          "furrow/httpd.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "begin",
+          "finish",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "id": "publish-8",
+      "task_type": "技术讨论",
+      "capability_family": "区间装词",
+      "subject": "构造代价",
+      "state": "边缘同字节多段与整页标识",
+      "invariant": "乱序相交只算一次",
+      "observable": "乱序相交只算一次；越界整词拒绝",
+      "primary_mechanism": "batch_transaction",
+      "workflow_ids": [
+        "publish"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/posting.py",
+        "furrow/packing.py",
+        "furrow/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/posting.py",
+          "furrow/packing.py",
+          "furrow/intervals.py"
+        ],
+        "functions": [
+          "publish",
+          "fill",
+          "normalize"
+        ]
+      }
+    },
+    {
+      "id": "replace-8",
+      "task_type": "技术讨论",
+      "capability_family": "同名换版",
+      "subject": "保留余量",
+      "state": "构造峰值与读引用退出不同步",
+      "invariant": "新查见新版，旧读仍可完成",
+      "observable": "新查见新版，旧读仍可完成；旧版号或满位拒绝",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "replace"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/edition.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/edition.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "match",
+          "publish",
+          "retire"
+        ]
+      }
+    },
+    {
+      "id": "remove-8",
+      "task_type": "技术讨论",
+      "capability_family": "撤词",
+      "subject": "撤词时限",
+      "state": "停止接新读与旧读退出时点分开",
+      "invariant": "名字消失，已借图仍可交付",
+      "observable": "名字消失，已借图仍可交付；错版拒绝撤下",
+      "primary_mechanism": "delete_removal",
+      "workflow_ids": [
+        "remove"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/catalog.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/catalog.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "remove",
+          "retire",
+          "borrow"
+        ]
+      }
+    },
+    {
+      "id": "search-8",
+      "task_type": "技术讨论",
+      "capability_family": "组合检索",
+      "subject": "扫描竞争",
+      "state": "非整字节窗口及差集次序",
+      "invariant": "返回命中及升序首段",
+      "observable": "返回命中及升序首段；重复选词拒绝",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "search"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "query",
+          "combine",
+          "borrow"
+        ]
+      }
+    },
+    {
+      "id": "rank-8",
+      "task_type": "技术讨论",
+      "capability_family": "命中取号",
+      "subject": "名次分布",
+      "state": "片边界稀疏度与局部名次不同",
+      "invariant": "按名次给编号或空",
+      "observable": "按名次给编号或空；非正名次拒绝",
+      "primary_mechanism": "ranking_reorder",
+      "workflow_ids": [
+        "rank"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "nth",
+          "query",
+          "combine"
+        ]
+      }
+    },
+    {
+      "id": "locate-8",
+      "task_type": "技术讨论",
+      "capability_family": "逐号点查",
+      "subject": "点读偏斜",
+      "state": "重复编号与多词同位",
+      "invariant": "命中词逐项保序",
+      "observable": "命中词逐项保序；非法编号拒绝",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "locate"
+      ],
+      "source_anchors": [
+        "furrow/probes.py",
+        "furrow/readers.py",
+        "furrow/inputs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/probes.py",
+          "furrow/readers.py",
+          "furrow/inputs.py"
+        ],
+        "functions": [
+          "locate",
+          "versions",
+          "number"
+        ]
+      }
+    },
+    {
+      "id": "raw-8",
+      "task_type": "技术讨论",
+      "capability_family": "整图下载",
+      "subject": "慢端占位",
+      "state": "下游接收速度决定持有时长",
+      "invariant": "输出旧版完整字节",
+      "observable": "输出旧版完整字节；缺词拒绝下载",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "raw"
+      ],
+      "source_anchors": [
+        "furrow/raw.py",
+        "furrow/readers.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/raw.py",
+          "furrow/readers.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "stream",
+          "borrow",
+          "retire"
+        ]
+      }
+    },
+    {
+      "id": "verify-8",
+      "task_type": "技术讨论",
+      "capability_family": "在线复核",
+      "subject": "校验开销",
+      "state": "全图读取会触及零页",
+      "invariant": "返回版号和一致性",
+      "observable": "返回版号和一致性；不存在的词拒绝",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "verify"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/readers.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/readers.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "verify",
+          "borrow",
+          "Posting"
+        ]
+      }
+    },
+    {
+      "id": "footprint-8",
+      "task_type": "技术讨论",
+      "capability_family": "页窗采样",
+      "subject": "零页归因",
+      "state": "读过的零页与私有写页不同",
+      "invariant": "非空页及驻留空页分列",
+      "observable": "非空页及驻留空页分列；倒置范围拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "footprint"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/physical.py",
+        "furrow/pages.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/physical.py",
+          "furrow/pages.py"
+        ],
+        "functions": [
+          "footprint",
+          "census",
+          "empty_spans"
+        ]
+      }
+    },
+    {
+      "id": "configure-8",
+      "task_type": "技术讨论",
+      "capability_family": "切换新词档位",
+      "subject": "新词默认",
+      "state": "新配置与旧图并存",
+      "invariant": "后装词采用新档",
+      "observable": "后装词采用新档；旧代写入冲突",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "configure"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/policy.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/policy.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "configure",
+          "change",
+          "Posting"
+        ]
+      }
+    },
+    {
+      "id": "restore-8",
+      "task_type": "技术讨论",
+      "capability_family": "恢复旧档",
+      "subject": "历史可靠性",
+      "state": "恢复相同档位不能复用旧代",
+      "invariant": "设置恢复但代号递增",
+      "observable": "设置恢复但代号递增；已淘汰目标拒绝",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "restore"
+      ],
+      "source_anchors": [
+        "furrow/policy.py",
+        "furrow/tuning.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/policy.py",
+          "furrow/tuning.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "change",
+          "configure",
+          "snapshot"
+        ]
+      }
+    },
+    {
+      "id": "tune-8",
+      "task_type": "技术讨论",
+      "capability_family": "存量调驻",
+      "subject": "调驻收益",
+      "state": "空页退还时查询可能再读",
+      "invariant": "值不变并返回处理页数",
+      "observable": "值不变并返回处理页数；过期请求不调驻",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "tune"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/pages.py",
+        "furrow/packing.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/pages.py",
+          "furrow/packing.py"
+        ],
+        "functions": [
+          "tune",
+          "apply",
+          "occupied"
+        ]
+      }
+    },
+    {
+      "id": "state-8",
+      "task_type": "技术讨论",
+      "capability_family": "目录清点",
+      "subject": "名额承诺",
+      "state": "构造占用和可查数量有差别",
+      "invariant": "显示图位与版本归属",
+      "observable": "显示图位与版本归属；传入非对象拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "state"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/routes.py",
+        "furrow/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/routes.py",
+          "furrow/policy.py"
+        ],
+        "functions": [
+          "snapshot",
+          "handle_action",
+          "current"
+        ]
+      }
+    },
+    {
+      "id": "memory-8",
+      "task_type": "技术讨论",
+      "capability_family": "进程用量取证",
+      "subject": "匿名上界",
+      "state": "采样时进程其他分配并存",
+      "invariant": "返回页宽和累计故障",
+      "observable": "返回页宽和累计故障；系统统计不可用报错",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "memory"
+      ],
+      "source_anchors": [
+        "furrow/physical.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/physical.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "memory",
+          "handle_action"
+        ]
+      }
+    },
+    {
+      "id": "journal-8",
+      "task_type": "技术讨论",
+      "capability_family": "在途与完成追踪",
+      "subject": "证据缺失",
+      "state": "完成乱序且历史有界",
+      "invariant": "可见成功与冲突的耗时",
+      "observable": "可见成功与冲突的耗时；记录缺词和错版响应",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "journal"
+      ],
+      "source_anchors": [
+        "furrow/journal.py",
+        "furrow/httpd.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/journal.py",
+          "furrow/httpd.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "begin",
+          "finish",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "id": "publish-9",
+      "task_type": "问题排查与诊断",
+      "capability_family": "区间装词",
+      "subject": "合并差额",
+      "state": "边缘同字节多段与整页标识",
+      "invariant": "乱序相交只算一次",
+      "observable": "乱序相交只算一次；越界整词拒绝",
+      "primary_mechanism": "batch_transaction",
+      "workflow_ids": [
+        "publish"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/posting.py",
+        "furrow/packing.py",
+        "furrow/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/posting.py",
+          "furrow/packing.py",
+          "furrow/intervals.py"
+        ],
+        "functions": [
+          "publish",
+          "fill",
+          "normalize"
+        ]
+      }
+    },
+    {
+      "id": "replace-9",
+      "task_type": "问题排查与诊断",
+      "capability_family": "同名换版",
+      "subject": "换版拒绝",
+      "state": "构造峰值与读引用退出不同步",
+      "invariant": "新查见新版，旧读仍可完成",
+      "observable": "新查见新版，旧读仍可完成；旧版号或满位拒绝",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "replace"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/edition.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/edition.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "match",
+          "publish",
+          "retire"
+        ]
+      }
+    },
+    {
+      "id": "remove-9",
+      "task_type": "问题排查与诊断",
+      "capability_family": "撤词",
+      "subject": "残留占用",
+      "state": "停止接新读与旧读退出时点分开",
+      "invariant": "名字消失，已借图仍可交付",
+      "observable": "名字消失，已借图仍可交付；错版拒绝撤下",
+      "primary_mechanism": "delete_removal",
+      "workflow_ids": [
+        "remove"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/catalog.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/catalog.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "remove",
+          "retire",
+          "borrow"
+        ]
+      }
+    },
+    {
+      "id": "search-9",
+      "task_type": "问题排查与诊断",
+      "capability_family": "组合检索",
+      "subject": "区间错觉",
+      "state": "非整字节窗口及差集次序",
+      "invariant": "返回命中及升序首段",
+      "observable": "返回命中及升序首段；重复选词拒绝",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "search"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "query",
+          "combine",
+          "borrow"
+        ]
+      }
+    },
+    {
+      "id": "rank-9",
+      "task_type": "问题排查与诊断",
+      "capability_family": "命中取号",
+      "subject": "空名次",
+      "state": "片边界稀疏度与局部名次不同",
+      "invariant": "按名次给编号或空",
+      "observable": "按名次给编号或空；非正名次拒绝",
+      "primary_mechanism": "ranking_reorder",
+      "workflow_ids": [
+        "rank"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "nth",
+          "query",
+          "combine"
+        ]
+      }
+    },
+    {
+      "id": "locate-9",
+      "task_type": "问题排查与诊断",
+      "capability_family": "逐号点查",
+      "subject": "重复结果",
+      "state": "重复编号与多词同位",
+      "invariant": "命中词逐项保序",
+      "observable": "命中词逐项保序；非法编号拒绝",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "locate"
+      ],
+      "source_anchors": [
+        "furrow/probes.py",
+        "furrow/readers.py",
+        "furrow/inputs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/probes.py",
+          "furrow/readers.py",
+          "furrow/inputs.py"
+        ],
+        "functions": [
+          "locate",
+          "versions",
+          "number"
+        ]
+      }
+    },
+    {
+      "id": "raw-9",
+      "task_type": "问题排查与诊断",
+      "capability_family": "整图下载",
+      "subject": "旧版归因",
+      "state": "下游接收速度决定持有时长",
+      "invariant": "输出旧版完整字节",
+      "observable": "输出旧版完整字节；缺词拒绝下载",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "raw"
+      ],
+      "source_anchors": [
+        "furrow/raw.py",
+        "furrow/readers.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/raw.py",
+          "furrow/readers.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "stream",
+          "borrow",
+          "retire"
+        ]
+      }
+    },
+    {
+      "id": "verify-9",
+      "task_type": "问题排查与诊断",
+      "capability_family": "在线复核",
+      "subject": "校验扰动",
+      "state": "全图读取会触及零页",
+      "invariant": "返回版号和一致性",
+      "observable": "返回版号和一致性；不存在的词拒绝",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "verify"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/readers.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/readers.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "verify",
+          "borrow",
+          "Posting"
+        ]
+      }
+    },
+    {
+      "id": "footprint-9",
+      "task_type": "问题排查与诊断",
+      "capability_family": "页窗采样",
+      "subject": "读回驻留",
+      "state": "读过的零页与私有写页不同",
+      "invariant": "非空页及驻留空页分列",
+      "observable": "非空页及驻留空页分列；倒置范围拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "footprint"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/physical.py",
+        "furrow/pages.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/physical.py",
+          "furrow/pages.py"
+        ],
+        "functions": [
+          "footprint",
+          "census",
+          "empty_spans"
+        ]
+      }
+    },
+    {
+      "id": "configure-9",
+      "task_type": "问题排查与诊断",
+      "capability_family": "切换新词档位",
+      "subject": "新旧异档",
+      "state": "新配置与旧图并存",
+      "invariant": "后装词采用新档",
+      "observable": "后装词采用新档；旧代写入冲突",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "configure"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/policy.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/policy.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "configure",
+          "change",
+          "Posting"
+        ]
+      }
+    },
+    {
+      "id": "restore-9",
+      "task_type": "问题排查与诊断",
+      "capability_family": "恢复旧档",
+      "subject": "回退代次",
+      "state": "恢复相同档位不能复用旧代",
+      "invariant": "设置恢复但代号递增",
+      "observable": "设置恢复但代号递增；已淘汰目标拒绝",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "restore"
+      ],
+      "source_anchors": [
+        "furrow/policy.py",
+        "furrow/tuning.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/policy.py",
+          "furrow/tuning.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "change",
+          "configure",
+          "snapshot"
+        ]
+      }
+    },
+    {
+      "id": "tune-9",
+      "task_type": "问题排查与诊断",
+      "capability_family": "存量调驻",
+      "subject": "退驻无效",
+      "state": "空页退还时查询可能再读",
+      "invariant": "值不变并返回处理页数",
+      "observable": "值不变并返回处理页数；过期请求不调驻",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "tune"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/pages.py",
+        "furrow/packing.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/pages.py",
+          "furrow/packing.py"
+        ],
+        "functions": [
+          "tune",
+          "apply",
+          "occupied"
+        ]
+      }
+    },
+    {
+      "id": "state-9",
+      "task_type": "问题排查与诊断",
+      "capability_family": "目录清点",
+      "subject": "名额差额",
+      "state": "构造占用和可查数量有差别",
+      "invariant": "显示图位与版本归属",
+      "observable": "显示图位与版本归属；传入非对象拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "state"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/routes.py",
+        "furrow/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/routes.py",
+          "furrow/policy.py"
+        ],
+        "functions": [
+          "snapshot",
+          "handle_action",
+          "current"
+        ]
+      }
+    },
+    {
+      "id": "memory-9",
+      "task_type": "问题排查与诊断",
+      "capability_family": "进程用量取证",
+      "subject": "常驻分歧",
+      "state": "采样时进程其他分配并存",
+      "invariant": "返回页宽和累计故障",
+      "observable": "返回页宽和累计故障；系统统计不可用报错",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "memory"
+      ],
+      "source_anchors": [
+        "furrow/physical.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/physical.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "memory",
+          "handle_action"
+        ]
+      }
+    },
+    {
+      "id": "journal-9",
+      "task_type": "问题排查与诊断",
+      "capability_family": "在途与完成追踪",
+      "subject": "时间偏序",
+      "state": "完成乱序且历史有界",
+      "invariant": "可见成功与冲突的耗时",
+      "observable": "可见成功与冲突的耗时；记录缺词和错版响应",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "journal"
+      ],
+      "source_anchors": [
+        "furrow/journal.py",
+        "furrow/httpd.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/journal.py",
+          "furrow/httpd.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "begin",
+          "finish",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "id": "publish-10",
+      "task_type": "部署运维",
+      "capability_family": "区间装词",
+      "subject": "导入余量",
+      "state": "边缘同字节多段与整页标识",
+      "invariant": "乱序相交只算一次",
+      "observable": "乱序相交只算一次；越界整词拒绝",
+      "primary_mechanism": "batch_transaction",
+      "workflow_ids": [
+        "publish"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/posting.py",
+        "furrow/packing.py",
+        "furrow/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/posting.py",
+          "furrow/packing.py",
+          "furrow/intervals.py"
+        ],
+        "functions": [
+          "publish",
+          "fill",
+          "normalize"
+        ]
+      }
+    },
+    {
+      "id": "replace-10",
+      "task_type": "部署运维",
+      "capability_family": "同名换版",
+      "subject": "替换排期",
+      "state": "构造峰值与读引用退出不同步",
+      "invariant": "新查见新版，旧读仍可完成",
+      "observable": "新查见新版，旧读仍可完成；旧版号或满位拒绝",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "replace"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/edition.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/edition.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "match",
+          "publish",
+          "retire"
+        ]
+      }
+    },
+    {
+      "id": "remove-10",
+      "task_type": "部署运维",
+      "capability_family": "撤词",
+      "subject": "旧图退出",
+      "state": "停止接新读与旧读退出时点分开",
+      "invariant": "名字消失，已借图仍可交付",
+      "observable": "名字消失，已借图仍可交付；错版拒绝撤下",
+      "primary_mechanism": "delete_removal",
+      "workflow_ids": [
+        "remove"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/catalog.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/catalog.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "remove",
+          "retire",
+          "borrow"
+        ]
+      }
+    },
+    {
+      "id": "search-10",
+      "task_type": "部署运维",
+      "capability_family": "组合检索",
+      "subject": "在线探活",
+      "state": "非整字节窗口及差集次序",
+      "invariant": "返回命中及升序首段",
+      "observable": "返回命中及升序首段；重复选词拒绝",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "search"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "query",
+          "combine",
+          "borrow"
+        ]
+      }
+    },
+    {
+      "id": "rank-10",
+      "task_type": "部署运维",
+      "capability_family": "命中取号",
+      "subject": "顺位复核",
+      "state": "片边界稀疏度与局部名次不同",
+      "invariant": "按名次给编号或空",
+      "observable": "按名次给编号或空；非正名次拒绝",
+      "primary_mechanism": "ranking_reorder",
+      "workflow_ids": [
+        "rank"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "nth",
+          "query",
+          "combine"
+        ]
+      }
+    },
+    {
+      "id": "locate-10",
+      "task_type": "部署运维",
+      "capability_family": "逐号点查",
+      "subject": "定点哨验",
+      "state": "重复编号与多词同位",
+      "invariant": "命中词逐项保序",
+      "observable": "命中词逐项保序；非法编号拒绝",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "locate"
+      ],
+      "source_anchors": [
+        "furrow/probes.py",
+        "furrow/readers.py",
+        "furrow/inputs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/probes.py",
+          "furrow/readers.py",
+          "furrow/inputs.py"
+        ],
+        "functions": [
+          "locate",
+          "versions",
+          "number"
+        ]
+      }
+    },
+    {
+      "id": "raw-10",
+      "task_type": "部署运维",
+      "capability_family": "整图下载",
+      "subject": "传输排空",
+      "state": "下游接收速度决定持有时长",
+      "invariant": "输出旧版完整字节",
+      "observable": "输出旧版完整字节；缺词拒绝下载",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "raw"
+      ],
+      "source_anchors": [
+        "furrow/raw.py",
+        "furrow/readers.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/raw.py",
+          "furrow/readers.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "stream",
+          "borrow",
+          "retire"
+        ]
+      }
+    },
+    {
+      "id": "verify-10",
+      "task_type": "部署运维",
+      "capability_family": "在线复核",
+      "subject": "重读核验",
+      "state": "全图读取会触及零页",
+      "invariant": "返回版号和一致性",
+      "observable": "返回版号和一致性；不存在的词拒绝",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "verify"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/readers.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/readers.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "verify",
+          "borrow",
+          "Posting"
+        ]
+      }
+    },
+    {
+      "id": "footprint-10",
+      "task_type": "部署运维",
+      "capability_family": "页窗采样",
+      "subject": "采样时点",
+      "state": "读过的零页与私有写页不同",
+      "invariant": "非空页及驻留空页分列",
+      "observable": "非空页及驻留空页分列；倒置范围拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "footprint"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/physical.py",
+        "furrow/pages.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/physical.py",
+          "furrow/pages.py"
+        ],
+        "functions": [
+          "footprint",
+          "census",
+          "empty_spans"
+        ]
+      }
+    },
+    {
+      "id": "configure-10",
+      "task_type": "部署运维",
+      "capability_family": "切换新词档位",
+      "subject": "变更接管",
+      "state": "新配置与旧图并存",
+      "invariant": "后装词采用新档",
+      "observable": "后装词采用新档；旧代写入冲突",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "configure"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/policy.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/policy.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "configure",
+          "change",
+          "Posting"
+        ]
+      }
+    },
+    {
+      "id": "restore-10",
+      "task_type": "部署运维",
+      "capability_family": "恢复旧档",
+      "subject": "撤回前提",
+      "state": "恢复相同档位不能复用旧代",
+      "invariant": "设置恢复但代号递增",
+      "observable": "设置恢复但代号递增；已淘汰目标拒绝",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "restore"
+      ],
+      "source_anchors": [
+        "furrow/policy.py",
+        "furrow/tuning.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/policy.py",
+          "furrow/tuning.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "change",
+          "configure",
+          "snapshot"
+        ]
+      }
+    },
+    {
+      "id": "tune-10",
+      "task_type": "部署运维",
+      "capability_family": "存量调驻",
+      "subject": "存量巡回",
+      "state": "空页退还时查询可能再读",
+      "invariant": "值不变并返回处理页数",
+      "observable": "值不变并返回处理页数；过期请求不调驻",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "tune"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/pages.py",
+        "furrow/packing.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/pages.py",
+          "furrow/packing.py"
+        ],
+        "functions": [
+          "tune",
+          "apply",
+          "occupied"
+        ]
+      }
+    },
+    {
+      "id": "state-10",
+      "task_type": "部署运维",
+      "capability_family": "目录清点",
+      "subject": "名额预检",
+      "state": "构造占用和可查数量有差别",
+      "invariant": "显示图位与版本归属",
+      "observable": "显示图位与版本归属；传入非对象拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "state"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/routes.py",
+        "furrow/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/routes.py",
+          "furrow/policy.py"
+        ],
+        "functions": [
+          "snapshot",
+          "handle_action",
+          "current"
+        ]
+      }
+    },
+    {
+      "id": "memory-10",
+      "task_type": "部署运维",
+      "capability_family": "进程用量取证",
+      "subject": "资源门限",
+      "state": "采样时进程其他分配并存",
+      "invariant": "返回页宽和累计故障",
+      "observable": "返回页宽和累计故障；系统统计不可用报错",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "memory"
+      ],
+      "source_anchors": [
+        "furrow/physical.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/physical.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "memory",
+          "handle_action"
+        ]
+      }
+    },
+    {
+      "id": "journal-10",
+      "task_type": "部署运维",
+      "capability_family": "在途与完成追踪",
+      "subject": "变更窗口",
+      "state": "完成乱序且历史有界",
+      "invariant": "可见成功与冲突的耗时",
+      "observable": "可见成功与冲突的耗时；记录缺词和错版响应",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "journal"
+      ],
+      "source_anchors": [
+        "furrow/journal.py",
+        "furrow/httpd.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/journal.py",
+          "furrow/httpd.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "begin",
+          "finish",
+          "invoke"
+        ]
+      }
+    },
+    {
+      "id": "publish-11",
+      "task_type": "泛Agent需求",
+      "capability_family": "区间装词",
+      "subject": "样本来源",
+      "state": "边缘同字节多段与整页标识",
+      "invariant": "乱序相交只算一次",
+      "observable": "乱序相交只算一次；越界整词拒绝",
+      "primary_mechanism": "batch_transaction",
+      "workflow_ids": [
+        "publish"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/posting.py",
+        "furrow/packing.py",
+        "furrow/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/posting.py",
+          "furrow/packing.py",
+          "furrow/intervals.py"
+        ],
+        "functions": [
+          "publish",
+          "fill",
+          "normalize"
+        ]
+      }
+    },
+    {
+      "id": "replace-11",
+      "task_type": "泛Agent需求",
+      "capability_family": "同名换版",
+      "subject": "双版配对",
+      "state": "构造峰值与读引用退出不同步",
+      "invariant": "新查见新版，旧读仍可完成",
+      "observable": "新查见新版，旧读仍可完成；旧版号或满位拒绝",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "replace"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/edition.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/edition.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "match",
+          "publish",
+          "retire"
+        ]
+      }
+    },
+    {
+      "id": "remove-11",
+      "task_type": "泛Agent需求",
+      "capability_family": "撤词",
+      "subject": "退役清单",
+      "state": "停止接新读与旧读退出时点分开",
+      "invariant": "名字消失，已借图仍可交付",
+      "observable": "名字消失，已借图仍可交付；错版拒绝撤下",
+      "primary_mechanism": "delete_removal",
+      "workflow_ids": [
+        "remove"
+      ],
+      "source_anchors": [
+        "furrow/edition.py",
+        "furrow/catalog.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/edition.py",
+          "furrow/catalog.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "remove",
+          "retire",
+          "borrow"
+        ]
+      }
+    },
+    {
+      "id": "search-11",
+      "task_type": "泛Agent需求",
+      "capability_family": "组合检索",
+      "subject": "集合样本",
+      "state": "非整字节窗口及差集次序",
+      "invariant": "返回命中及升序首段",
+      "observable": "返回命中及升序首段；重复选词拒绝",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "search"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "query",
+          "combine",
+          "borrow"
+        ]
+      }
+    },
+    {
+      "id": "rank-11",
+      "task_type": "泛Agent需求",
+      "capability_family": "命中取号",
+      "subject": "名次切片",
+      "state": "片边界稀疏度与局部名次不同",
+      "invariant": "按名次给编号或空",
+      "observable": "按名次给编号或空；非正名次拒绝",
+      "primary_mechanism": "ranking_reorder",
+      "workflow_ids": [
+        "rank"
+      ],
+      "source_anchors": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/readers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/search.py",
+          "furrow/algebra.py",
+          "furrow/readers.py"
+        ],
+        "functions": [
+          "nth",
+          "query",
+          "combine"
+        ]
+      }
+    },
+    {
+      "id": "locate-11",
+      "task_type": "泛Agent需求",
+      "capability_family": "逐号点查",
+      "subject": "归属样本",
+      "state": "重复编号与多词同位",
+      "invariant": "命中词逐项保序",
+      "observable": "命中词逐项保序；非法编号拒绝",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "locate"
+      ],
+      "source_anchors": [
+        "furrow/probes.py",
+        "furrow/readers.py",
+        "furrow/inputs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/probes.py",
+          "furrow/readers.py",
+          "furrow/inputs.py"
+        ],
+        "functions": [
+          "locate",
+          "versions",
+          "number"
+        ]
+      }
+    },
+    {
+      "id": "raw-11",
+      "task_type": "泛Agent需求",
+      "capability_family": "整图下载",
+      "subject": "原图编目",
+      "state": "下游接收速度决定持有时长",
+      "invariant": "输出旧版完整字节",
+      "observable": "输出旧版完整字节；缺词拒绝下载",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "raw"
+      ],
+      "source_anchors": [
+        "furrow/raw.py",
+        "furrow/readers.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/raw.py",
+          "furrow/readers.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "stream",
+          "borrow",
+          "retire"
+        ]
+      }
+    },
+    {
+      "id": "verify-11",
+      "task_type": "泛Agent需求",
+      "capability_family": "在线复核",
+      "subject": "摘要配对",
+      "state": "全图读取会触及零页",
+      "invariant": "返回版号和一致性",
+      "observable": "返回版号和一致性；不存在的词拒绝",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "verify"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/readers.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/readers.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "verify",
+          "borrow",
+          "Posting"
+        ]
+      }
+    },
+    {
+      "id": "footprint-11",
+      "task_type": "泛Agent需求",
+      "capability_family": "页窗采样",
+      "subject": "页窗摘录",
+      "state": "读过的零页与私有写页不同",
+      "invariant": "非空页及驻留空页分列",
+      "observable": "非空页及驻留空页分列；倒置范围拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "footprint"
+      ],
+      "source_anchors": [
+        "furrow/inspection.py",
+        "furrow/physical.py",
+        "furrow/pages.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/inspection.py",
+          "furrow/physical.py",
+          "furrow/pages.py"
+        ],
+        "functions": [
+          "footprint",
+          "census",
+          "empty_spans"
+        ]
+      }
+    },
+    {
+      "id": "configure-11",
+      "task_type": "泛Agent需求",
+      "capability_family": "切换新词档位",
+      "subject": "配置沿革",
+      "state": "新配置与旧图并存",
+      "invariant": "后装词采用新档",
+      "observable": "后装词采用新档；旧代写入冲突",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "configure"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/policy.py",
+        "furrow/posting.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/policy.py",
+          "furrow/posting.py"
+        ],
+        "functions": [
+          "configure",
+          "change",
+          "Posting"
+        ]
+      }
+    },
+    {
+      "id": "restore-11",
+      "task_type": "泛Agent需求",
+      "capability_family": "恢复旧档",
+      "subject": "复原索引",
+      "state": "恢复相同档位不能复用旧代",
+      "invariant": "设置恢复但代号递增",
+      "observable": "设置恢复但代号递增；已淘汰目标拒绝",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "restore"
+      ],
+      "source_anchors": [
+        "furrow/policy.py",
+        "furrow/tuning.py",
+        "furrow/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/policy.py",
+          "furrow/tuning.py",
+          "furrow/catalog.py"
+        ],
+        "functions": [
+          "change",
+          "configure",
+          "snapshot"
+        ]
+      }
+    },
+    {
+      "id": "tune-11",
+      "task_type": "泛Agent需求",
+      "capability_family": "存量调驻",
+      "subject": "应用凭据",
+      "state": "空页退还时查询可能再读",
+      "invariant": "值不变并返回处理页数",
+      "observable": "值不变并返回处理页数；过期请求不调驻",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "tune"
+      ],
+      "source_anchors": [
+        "furrow/tuning.py",
+        "furrow/pages.py",
+        "furrow/packing.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/tuning.py",
+          "furrow/pages.py",
+          "furrow/packing.py"
+        ],
+        "functions": [
+          "tune",
+          "apply",
+          "occupied"
+        ]
+      }
+    },
+    {
+      "id": "state-11",
+      "task_type": "泛Agent需求",
+      "capability_family": "目录清点",
+      "subject": "词表切面",
+      "state": "构造占用和可查数量有差别",
+      "invariant": "显示图位与版本归属",
+      "observable": "显示图位与版本归属；传入非对象拒绝",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "state"
+      ],
+      "source_anchors": [
+        "furrow/catalog.py",
+        "furrow/routes.py",
+        "furrow/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/catalog.py",
+          "furrow/routes.py",
+          "furrow/policy.py"
+        ],
+        "functions": [
+          "snapshot",
+          "handle_action",
+          "current"
+        ]
+      }
+    },
+    {
+      "id": "memory-11",
+      "task_type": "泛Agent需求",
+      "capability_family": "进程用量取证",
+      "subject": "主机样本",
+      "state": "采样时进程其他分配并存",
+      "invariant": "返回页宽和累计故障",
+      "observable": "返回页宽和累计故障；系统统计不可用报错",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "memory"
+      ],
+      "source_anchors": [
+        "furrow/physical.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/physical.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "memory",
+          "handle_action"
+        ]
+      }
+    },
+    {
+      "id": "journal-11",
+      "task_type": "泛Agent需求",
+      "capability_family": "在途与完成追踪",
+      "subject": "事件对时",
+      "state": "完成乱序且历史有界",
+      "invariant": "可见成功与冲突的耗时",
+      "observable": "可见成功与冲突的耗时；记录缺词和错版响应",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "journal"
+      ],
+      "source_anchors": [
+        "furrow/journal.py",
+        "furrow/httpd.py",
+        "furrow/routes.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "furrow/journal.py",
+          "furrow/httpd.py",
+          "furrow/routes.py"
+        ],
+        "functions": [
+          "begin",
+          "finish",
+          "invoke"
+        ]
+      }
+    }
+  ]
+}

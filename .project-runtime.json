@@ -1,0 +1,75 @@
+{
+  "project_name": "solo-0121-bitfurrow",
+  "project_shape": "fullstack",
+  "language": "HTML + Python",
+  "source_extensions": [
+    ".py",
+    ".html",
+    ".css",
+    ".js"
+  ],
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "publish",
+      "command": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py publish"
+    },
+    {
+      "workflow_id": "replace",
+      "command": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py replace"
+    },
+    {
+      "workflow_id": "remove",
+      "command": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py remove"
+    },
+    {
+      "workflow_id": "search",
+      "command": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py search"
+    },
+    {
+      "workflow_id": "rank",
+      "command": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py rank"
+    },
+    {
+      "workflow_id": "locate",
+      "command": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py locate"
+    },
+    {
+      "workflow_id": "raw",
+      "command": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py raw"
+    },
+    {
+      "workflow_id": "verify",
+      "command": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py verify"
+    },
+    {
+      "workflow_id": "footprint",
+      "command": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py footprint"
+    },
+    {
+      "workflow_id": "configure",
+      "command": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py configure"
+    },
+    {
+      "workflow_id": "restore",
+      "command": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py restore"
+    },
+    {
+      "workflow_id": "tune",
+      "command": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py tune"
+    },
+    {
+      "workflow_id": "state",
+      "command": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py state"
+    },
+    {
+      "workflow_id": "memory",
+      "command": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py memory"
+    },
+    {
+      "workflow_id": "journal",
+      "command": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py journal"
+    }
+  ],
+  "build_command": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B -c \"import serve,examples,load; from furrow.pages import allocate; allocate().close()\""
+}

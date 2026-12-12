@@ -1,0 +1,113 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5f6ef;
+  color: #183f39;
+  font:
+    15px/1.6 system-ui,
+    "PingFang SC",
+    sans-serif;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+h2 {
+  font-size: 19px;
+}
+header {
+  background: #113b35;
+  color: white;
+  padding: 16px 0;
+}
+header span {
+  color: #bdd8cf;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  border: 1px solid #c2d3cc;
+  border-radius: 7px;
+  background: white;
+  color: inherit;
+  padding: 8px 12px;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 550;
+}
+button:hover {
+  border-color: #12816b;
+  background: #e7f4ea;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.primary {
+  background: #05674f;
+  color: white;
+  border-color: #05674f;
+}
+.primary:hover {
+  background: #094c3d;
+}
+.danger,
+#validation {
+  color: #a64027;
+}
+input:not([type="checkbox"]),
+select,
+textarea {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+}
+input[type="checkbox"] {
+  accent-color: #05674f;
+  width: 17px;
+  height: 17px;
+}
+label,
+.hint,
+#capacity,
+#drain {
+  color: #5b716b;
+  font-size: 14px;
+}
+.hint {
+  margin: 8px 0 16px;
+}
+hr {
+  border: none;
+  border-top: 1px solid #dce4dd;
+  margin: 22px 0;
+}
+dialog {
+  border: none;
+  color: inherit;
+  border-radius: 14px;
+  width: min(450px, 95vw);
+  padding: 28px;
+}
+dialog::backdrop {
+  background: #142d2980;
+}
+dialog label {
+  display: block;
+  margin: 14px 0;
+}
+dialog .bar {
+  justify-content: flex-end;
+}

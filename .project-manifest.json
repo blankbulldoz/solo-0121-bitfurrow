@@ -1,0 +1,392 @@
+{
+  "project_name": "solo-0121-bitfurrow",
+  "project_shape": "fullstack",
+  "language": "HTML + Python",
+  "modules": [
+    {
+      "id": "web",
+      "responsibility": "中文选词、编辑与连续检索",
+      "paths": [
+        "public/app.js",
+        "public/base.css",
+        "public/client.js",
+        "public/editor.js",
+        "public/events.js",
+        "public/index.html",
+        "public/layout.css",
+        "public/lookup.js",
+        "public/selection.js",
+        "public/traffic.js"
+      ]
+    },
+    {
+      "id": "api",
+      "responsibility": "HTTP传输及路由",
+      "paths": [
+        "serve.py",
+        "furrow/httpd.py",
+        "furrow/routes.py",
+        "furrow/inputs.py"
+      ]
+    },
+    {
+      "id": "maps",
+      "responsibility": "区间语义与位图生成",
+      "paths": [
+        "furrow/intervals.py",
+        "furrow/packing.py",
+        "furrow/posting.py"
+      ]
+    },
+    {
+      "id": "directory",
+      "responsibility": "现行绑定与换版退出",
+      "paths": [
+        "furrow/catalog.py",
+        "furrow/edition.py"
+      ]
+    },
+    {
+      "id": "loans",
+      "responsibility": "多词读取期及退役清理",
+      "paths": [
+        "furrow/readers.py"
+      ]
+    },
+    {
+      "id": "sets",
+      "responsibility": "位集合联合计算、取号及点查",
+      "paths": [
+        "furrow/search.py",
+        "furrow/algebra.py",
+        "furrow/probes.py"
+      ]
+    },
+    {
+      "id": "control",
+      "responsibility": "配置与代次核对",
+      "paths": [
+        "furrow/policy.py",
+        "furrow/tuning.py"
+      ]
+    },
+    {
+      "id": "physical",
+      "responsibility": "匿名页操作与内核读数",
+      "paths": [
+        "furrow/pages.py",
+        "furrow/physical.py"
+      ]
+    },
+    {
+      "id": "evidence",
+      "responsibility": "原图完整性、驻留复核与操作时间线",
+      "paths": [
+        "furrow/inspection.py",
+        "furrow/journal.py"
+      ]
+    },
+    {
+      "id": "transfer",
+      "responsibility": "下载过程和响应身份",
+      "paths": [
+        "furrow/raw.py"
+      ]
+    },
+    {
+      "id": "client",
+      "responsibility": "运行样本与并发访问",
+      "paths": [
+        "examples.py",
+        "load.py"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "publish",
+      "name": "区间装词",
+      "entry": "POST /furrow/publish",
+      "module_ids": [
+        "api",
+        "maps",
+        "directory",
+        "control",
+        "physical"
+      ],
+      "steps": [
+        "校验编号范围",
+        "归并后写位并核算非空页"
+      ],
+      "success": "乱序相交只算一次",
+      "failure": "越界整词拒绝",
+      "verification": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py publish"
+    },
+    {
+      "id": "replace",
+      "name": "同名换版",
+      "entry": "POST /furrow/publish",
+      "module_ids": [
+        "api",
+        "maps",
+        "directory",
+        "physical"
+      ],
+      "steps": [
+        "核对预期版并占图位",
+        "公布新图后退旧"
+      ],
+      "success": "新查见新版，旧读仍可完成",
+      "failure": "旧版号或满位拒绝",
+      "verification": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py replace"
+    },
+    {
+      "id": "remove",
+      "name": "撤词",
+      "entry": "POST /furrow/remove",
+      "module_ids": [
+        "api",
+        "directory",
+        "loans",
+        "transfer"
+      ],
+      "steps": [
+        "核对词版",
+        "撤销名字并按读请求数关闭"
+      ],
+      "success": "名字消失，已借图仍可交付",
+      "failure": "错版拒绝撤下",
+      "verification": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py remove"
+    },
+    {
+      "id": "search",
+      "name": "组合检索",
+      "entry": "POST /furrow/search",
+      "module_ids": [
+        "api",
+        "sets",
+        "directory",
+        "loans"
+      ],
+      "steps": [
+        "一起取得各词版",
+        "按窗口折算并计数"
+      ],
+      "success": "返回命中及升序首段",
+      "failure": "重复选词拒绝",
+      "verification": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py search"
+    },
+    {
+      "id": "rank",
+      "name": "命中取号",
+      "entry": "POST /furrow/rank",
+      "module_ids": [
+        "api",
+        "sets",
+        "directory",
+        "loans"
+      ],
+      "steps": [
+        "按片累加",
+        "找目标片内顺位"
+      ],
+      "success": "按名次给编号或空",
+      "failure": "非正名次拒绝",
+      "verification": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py rank"
+    },
+    {
+      "id": "locate",
+      "name": "逐号点查",
+      "entry": "POST /furrow/locate",
+      "module_ids": [
+        "api",
+        "sets",
+        "directory",
+        "loans"
+      ],
+      "steps": [
+        "锁定选词",
+        "按输入定位位值"
+      ],
+      "success": "命中词逐项保序",
+      "failure": "非法编号拒绝",
+      "verification": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py locate"
+    },
+    {
+      "id": "raw",
+      "name": "整图下载",
+      "entry": "GET /furrow/raw/{name}",
+      "module_ids": [
+        "api",
+        "transfer",
+        "loans",
+        "directory"
+      ],
+      "steps": [
+        "借图并写身份头",
+        "传完或断开释放读请求"
+      ],
+      "success": "输出旧版完整字节",
+      "failure": "缺词拒绝下载",
+      "verification": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py raw"
+    },
+    {
+      "id": "verify",
+      "name": "在线复核",
+      "entry": "POST /furrow/verify",
+      "module_ids": [
+        "api",
+        "evidence",
+        "directory",
+        "loans"
+      ],
+      "steps": [
+        "取当前词",
+        "重读全图比摘要"
+      ],
+      "success": "返回版号和一致性",
+      "failure": "不存在的词拒绝",
+      "verification": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py verify"
+    },
+    {
+      "id": "footprint",
+      "name": "页窗采样",
+      "entry": "POST /furrow/footprint",
+      "module_ids": [
+        "api",
+        "evidence",
+        "physical",
+        "loans",
+        "directory"
+      ],
+      "steps": [
+        "校验物理页窗口",
+        "对照用页与内核采样"
+      ],
+      "success": "非空页及驻留空页分列",
+      "failure": "倒置范围拒绝",
+      "verification": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py footprint"
+    },
+    {
+      "id": "configure",
+      "name": "切换新词档位",
+      "entry": "POST /furrow/configure",
+      "module_ids": [
+        "api",
+        "control",
+        "directory"
+      ],
+      "steps": [
+        "核对当前代",
+        "追加下一代设置"
+      ],
+      "success": "后装词采用新档",
+      "failure": "旧代写入冲突",
+      "verification": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py configure"
+    },
+    {
+      "id": "restore",
+      "name": "恢复旧档",
+      "entry": "POST /furrow/restore",
+      "module_ids": [
+        "api",
+        "control",
+        "directory"
+      ],
+      "steps": [
+        "核对代号",
+        "按保留历史新建代"
+      ],
+      "success": "设置恢复但代号递增",
+      "failure": "已淘汰目标拒绝",
+      "verification": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py restore"
+    },
+    {
+      "id": "tune",
+      "name": "存量调驻",
+      "entry": "POST /furrow/tune",
+      "module_ids": [
+        "api",
+        "control",
+        "physical",
+        "directory"
+      ],
+      "steps": [
+        "核对词版和配置代",
+        "按空页段处理并登记"
+      ],
+      "success": "值不变并返回处理页数",
+      "failure": "过期请求不调驻",
+      "verification": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py tune"
+    },
+    {
+      "id": "state",
+      "name": "目录清点",
+      "entry": "POST /furrow/state",
+      "module_ids": [
+        "api",
+        "directory",
+        "control",
+        "client"
+      ],
+      "steps": [
+        "读取现行与退役",
+        "合并档位和历史"
+      ],
+      "success": "显示图位与版本归属",
+      "failure": "传入非对象拒绝",
+      "verification": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py state"
+    },
+    {
+      "id": "memory",
+      "name": "进程用量取证",
+      "entry": "POST /furrow/memory",
+      "module_ids": [
+        "api",
+        "physical",
+        "client"
+      ],
+      "steps": [
+        "读取实例和内核计数",
+        "区分匿名量与总量"
+      ],
+      "success": "返回页宽和累计故障",
+      "failure": "系统统计不可用报错",
+      "verification": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py memory"
+    },
+    {
+      "id": "journal",
+      "name": "在途与完成追踪",
+      "entry": "POST /furrow/journal",
+      "module_ids": [
+        "api",
+        "evidence",
+        "client"
+      ],
+      "steps": [
+        "查看活动编号",
+        "按结束顺序取近史"
+      ],
+      "success": "可见成功与冲突的耗时",
+      "failure": "记录缺词和错版响应",
+      "verification": "docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app python:3.12-slim-bookworm python -B examples.py journal"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "batch_transaction",
+      "versioning_audit",
+      "delete_removal",
+      "snapshot_consistency",
+      "ranking_reorder",
+      "lineage",
+      "resource_lifecycle",
+      "concurrency",
+      "capacity",
+      "policy_rules",
+      "recovery_rollback",
+      "state_machine",
+      "time_semantics"
+    ]
+  }
+}
